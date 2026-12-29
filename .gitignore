@@ -11,6 +11,10 @@
 *.sql.zip
 *.dump
 backups/
+# Imágenes placeholder generadas por scripts/New-DemoImages.ps1
+seed/images/
+# ...excepto los scripts SQL de configuración reproducible (no son volcados)
+!seed/*.sql
 
 # --- Cachés y logs ---
 var/

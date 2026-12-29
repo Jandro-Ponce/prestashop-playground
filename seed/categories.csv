@@ -1,0 +1,26 @@
+key;parent;name
+universos;;Universos
+uni-series;universos;Series y cine
+uni-animacion;universos;Animación
+uni-superheroes;universos;Superhéroes
+uni-anime;universos;Anime y Manga
+uni-videojuegos;universos;Videojuegos
+productos;;Productos
+funko;productos;Funko
+funko-cine;funko;Cine
+funko-videojuegos;funko;Videojuegos
+merch;productos;Merchandising
+tcg;productos;Trading Card Games
+mtg;tcg;Magic The Gathering TCG
+mtg-play;mtg;Play Booster ( Sobres )
+mtg-bundle;mtg;Bundle Magic
+mtg-collectors;mtg;Collectors Magic
+pokemon;tcg;Pokemon TCG
+onepiece;tcg;One Piece TCG Card Game
+lorcana;tcg;Disney Lorcana TCG
+otros-tcg;tcg;Otros TCG
+tcg-accesorios;tcg;Accesorios Juego Organizado
+juegos-mesa;productos;Juegos de mesa
+jm-estrategia;juegos-mesa;Estrategia
+jm-party;juegos-mesa;Party y cartas
+torneos;productos;Torneos y eventos

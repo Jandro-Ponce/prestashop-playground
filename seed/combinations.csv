@@ -1,0 +1,31 @@
+ref;attributes;qty;impact
+MTG-PB-001;Idioma=Español;8;0
+MTG-PB-001;Idioma=Inglés;4;-5.00
+MTG-PB-002;Idioma=Español;120;0
+MTG-PB-002;Idioma=Inglés;60;0
+MTG-CL-002;Idioma=Español;3;0
+MTG-CL-002;Idioma=Inglés;5;0
+PKM-ETB-01;Idioma=Español;0;0
+PKM-ETB-01;Idioma=Inglés;6;-5.00
+PKM-BST-01;Idioma=Español;90;0
+PKM-BST-01;Idioma=Inglés;70;0
+PKM-BST-01;Idioma=Japonés;1;1.50
+OPC-BST-01;Idioma=Español;50;0
+OPC-BST-01;Idioma=Inglés;40;0
+OPC-BST-01;Idioma=Japonés;0;1.00
+LRC-BST-01;Idioma=Español;35;0
+LRC-BST-01;Idioma=Inglés;25;0
+ACC-SLV-01;Color funda=Negro;40;0
+ACC-SLV-01;Color funda=Rojo;22;0
+ACC-SLV-01;Color funda=Azul;18;0
+ACC-SLV-01;Color funda=Verde;2;0
+ACC-DBX-01;Color funda=Negro;14;0
+ACC-DBX-01;Color funda=Azul;9;0
+ACC-PLM-01;Medidas=60 x 35 cm;12;0
+ACC-PLM-01;Medidas=70 x 40 cm;7;3.00
+ACC-CNT-01;Color funda=Negro;30;0
+ACC-CNT-01;Color funda=Rojo;25;0
+TRN-001;Fecha=Sábado 10 de enero|Hora=11:00;16;0
+TRN-001;Fecha=Sábado 10 de enero|Hora=16:30;9;0
+TRN-001;Fecha=Sábado 17 de enero|Hora=11:00;16;0
+TRN-001;Fecha=Sábado 17 de enero|Hora=16:30;0;0
