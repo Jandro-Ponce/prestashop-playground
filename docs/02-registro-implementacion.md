@@ -199,3 +199,26 @@ http://localhost:8080/es/21-trading-card-games : "TRADING CARD GAMES" y sus hija
 ### Limitaciones
 - Facetas (ps_facetedsearch) sin configurar: el real tampoco mostraba filtros en la captura analizada.
 - Desplegable de orden y paginación revisados por HTML/CSS, no con captura de su estado abierto.
+
+## Fase 7 — Pie de página
+
+### Decisiones y hallazgos
+- **Estructura real [C]**: `.footer_before` (banda `#1363A1`: mensaje "¡SÍGUENOS EN NUESTRAS REDES SOCIALES!" + newsletter + redes) · `.footer-container` (`#00182A`; columnas de enlaces Productos / Soporte / Sobre Garhis, "Su cuenta", datos de la tienda con logo; debajo, 3 bloques de reaseguro) · `.footer_legal` (línea del copyright). Se replica con un override de `_partials/footer.tpl` y de `modules/ps_contactinfo/ps_contactinfo.tpl` (añade el logo `.footer_logo`); el resto son módulos nativos configurados.
+- **Módulos nativos**: `ps_emailsubscription` + `ps_socialfollow` (displayFooterBefore), `ps_linklist` (3 bloques en displayFooter), `ps_customeraccountlinks`, `ps_contactinfo`, `blockreassurance` (displayFooterAfter).
+- **Gotcha**: `blockreassurance` viene con el pie desactivado (`PSR_HOOK_FOOTER=0`): hay que ponerlo a 1 (BO: Reaseguro → Posición en el pie). Sus iconos nativos se guardan como `/modules/...` (con `//modules/...`, como los dejó la instalación, el JS no los carga y salen invisibles).
+- **Contenido ficticio**: las páginas CMS se renombran como las del pie real ("Envíos y devoluciones", "Aviso legal", "Condiciones generales", "Política de Privacidad y Cookies", "Garhis tienda Friki en Valencia") y se crea "Eventos y Torneos"; **el texto de todas es de demostración** (no se copia el de garhis.es). Dirección/e-mail de la tienda ficticios (`info@garhis.local`). Enlaces de redes: los perfiles públicos que figuran en el HTML de garhis.es [C].
+- **Quitado del pie**: lista de deseos (el real no la tiene) y el reaseguro de `displayFooterBefore`.
+- **Aproximaciones [S]**: iconos de reaseguro del pack nativo (el real usa PNG propios) invertidos a blanco sobre el fondo oscuro; el cuadro blanco del newsletter es el de Classic (el CSS real solo muestra que el contenedor es transparente, no el estilo del cuadro [?]); icono TikTok sin sprite en Classic (círculo vacío).
+
+### Ficheros
+`templates/_partials/footer.tpl` · `modules/ps_contactinfo/ps_contactinfo.tpl` · `assets/css/footer.css` · `seed/06-footer.php` · `config/theme.yml`.
+
+### Cómo comprobarlo
+Final de http://localhost:8080/es/ : banda azul, bloque oscuro con columnas, tres reaseguros blancos y línea "© 2026 - Software Ecommerce desarrollado por PrestaShop™". En móvil (<768 px) las columnas son acordeones.
+
+## Fase 8 — Revisión responsive
+
+- Capturas a 500 px (mínimo de Edge headless) de portada completa y pie; 1440 px de portada, categoría y pie. Tramos del CSS real aplicados: cabecera (575/767/991), tarjeta (575) y pie (574).
+- Móvil: tarjeta a una columna con imagen de 220 px, sin "vista rápida", corazón y etiquetas visibles; pie en acordeón; hero e h1 a ancho completo.
+- Corrección durante la revisión: logo cuadrado deformado (Fase 4b) y CSS cacheado en el perfil de Edge de las capturas.
+- **Sin verificar [?]**: menú hamburguesa desplegado, panel hover del menú, vista rápida y modal del carrito, ficha de producto y checkout en móvil (no hay captura real con la que comparar). La ficha de producto y el checkout siguen siendo los de Classic (no se rediseñan en Garhis Base).

@@ -51,3 +51,7 @@ assets:
         path: assets/css/category.css
         media: all
         priority: 970
+      - id: garhis-footer
+        path: assets/css/footer.css
+        media: all
+        priority: 980
