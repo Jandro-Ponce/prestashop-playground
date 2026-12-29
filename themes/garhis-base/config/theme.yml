@@ -39,3 +39,7 @@ assets:
         path: assets/css/menu.css
         media: all
         priority: 940
+      - id: garhis-home
+        path: assets/css/home.css
+        media: all
+        priority: 950

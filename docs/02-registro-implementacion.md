@@ -113,3 +113,27 @@ http://localhost:8080/es/ → bajo el logo: PRODUCTOS · FUNKO · UNIVERSOS · T
 - **No he podido capturar el estado hover** (el panel desplegable) con Edge headless; está verificado por HTML y por las reglas CSS, no visualmente. Pendiente de comprobación a ojo.
 - **Posición del buscador**: a 1440 px nuestro buscador queda en la misma fila que el menú; las notas previas lo describen "en segunda línea" en la web real. A 900 px sí baja de línea. Sin captura de escritorio real no puedo decidir cuál es fiel [?].
 - Menú móvil (icono hamburguesa y acordeón) no revisado visualmente.
+
+## Fase 4 — Portada (home)
+
+### Decisiones y hallazgos
+- **Estructura real de la home [C]** (HTML público): imagen hero (`<p><img class="img-fluid">`, 1376×768, subida por CMS) + `<section>` con `<h1>` y párrafo con **estilos en línea** + sección "Últimas llegadas en productos de merchandising." (subtítulo `.section-subtitle`, 8 productos) + sección "Productos populares en figuras de colección." (8 productos). Sin slider, banner, ofertas ni más vendidos.
+- Todo ello se resuelve con **módulos nativos**: `ps_customtext` (hero + h1), `ps_newproducts` y `ps_featuredproducts`. Solo hay código en las plantillas de las dos secciones (override en el tema para título + subtítulo; Classic no tiene subtítulo).
+- **Hero ficticio**: `scripts/New-DemoHero.ps1` genera `seed/assets/garhis-demo-hero.png` (placeholder con la paleta de marca; no se usa la imagen real de Garhis). El `seed` la copia a `img/cms/`.
+- **Texto**: el h1 es el real [C]; el párrafo y el subtítulo de "populares" son textos propios de demo [S] (el subtítulo de "Últimas llegadas" sí es el real).
+- `ps_featuredproducts` toma productos de la categoría Inicio, que tras sustituir el catálogo demo quedó vacía → el seed asocia 8 productos a Inicio (equivale a "Catálogo → Productos → Asociar a Inicio").
+- Las tarjetas siguen siendo las de Classic: su markup `.producto*` llega en la Fase 5.
+
+### Ficheros
+`seed/04-home.php` · `scripts/New-DemoHero.ps1` · `seed/assets/garhis-demo-hero.png` · `themes/garhis-base/modules/ps_newproducts/views/templates/hook/ps_newproducts.tpl` · `…/ps_featuredproducts/views/templates/hook/ps_featuredproducts.tpl` · `assets/css/home.css` · `config/theme.yml` (registra home.css).
+
+### Configuración en PrestaShop
+Hook `displayHome`: `ps_customtext`(1) → `ps_newproducts`(2) → `ps_featuredproducts`(3); retirados `ps_imageslider`, `ps_banner`, `ps_specials`, `ps_bestsellers` (Diseño → Posiciones). `NEW_PRODUCTS_NBR=8`, `HOME_FEATURED_NBR=8`, `HOME_FEATURED_CAT=2`. Texto de portada en `ps_info_lang` (BO: módulo Bloque de texto personalizado).
+
+### Cómo comprobarlo
+http://localhost:8080/es/ → imagen hero, recuadro con el h1, y dos secciones con título en mayúsculas centrado, subtítulo y 8 tarjetas cada una (en la segunda aparecen descuentos −20 % / −10 %). Verificado por HTTP (200, sin carrusel, 2 secciones, 16 miniaturas) y captura a 1440 px.
+
+### Limitaciones
+- Anchos y espaciados de la home real sin captura: usé los de Classic ([?] hasta la auditoría de la Fase 9).
+- El pie "Todas las novedades" / "Todos los productos" se mantiene como en Classic; no confirmado en la web real (el HTML real contiene 2 `all-product-link`, sin verificar su posición).
+- El seed solo se ha probado reejecutando 04 de forma aislada; es idempotente (no duplica hooks ni asociaciones).

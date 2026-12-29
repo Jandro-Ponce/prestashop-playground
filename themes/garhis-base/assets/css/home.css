@@ -1,0 +1,7 @@
+/* Fase 4 - Portada. Solo lo propio de la home; las tarjetas se tocan en la Fase 5. */
+#index #content.page-home { max-width: 100%; }
+#index #content.page-home > p:first-child { margin-bottom: 0; }
+#index .featured-products .products-section-title { text-align: center; margin: 1.5rem 0 .5rem; }
+#index .featured-products .section-subtitle { margin: 6px 0 14px; line-height: 1.7; text-align: center; color: var(--garhis-text); }
+#index .featured-products .all-product-link { color: var(--garhis-text); }
+#index .featured-products .all-product-link:hover { color: var(--garhis-primary); }
