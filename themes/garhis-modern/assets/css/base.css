@@ -1,0 +1,38 @@
+/*
+ * garhis-base · Fase 1 — tokens de marca y tipografía (reproducen el ANTES).
+ *
+ * Origen de los valores: CSS público de garhis.es (theme-8b0742122.css), ver
+ * docs/01-analisis-y-plan-garhis-actual.md §1.3. [C] = confirmado, [S] = suposición.
+ */
+:root {
+  /* Identidad [C] */
+  --garhis-night: #00182A;          /* menú, títulos de producto, footer */
+  --garhis-blue: #1363A1;           /* barra superior, banda del footer, paginación */
+  --garhis-orange: #F2994A;         /* disponibilidad "pocos" */
+
+  /* Botón primario / acentos: era el cian de Classic 1.7/8.0 [C] */
+  --garhis-primary: #2fb5d2;
+  --garhis-primary-hover: #2592a9;
+  --garhis-primary-active: #1e788c;
+
+  /* Neutros de Classic [C] */
+  --garhis-text: #232323;
+  --garhis-muted: #7a7a7a;
+  --garhis-bg: #f6f6f6;
+  --garhis-white: #fff;
+
+  /* Tipografía [C]: Noto Sans autoalojada (ver fonts.css) */
+  --garhis-font: "Noto Sans", sans-serif;
+}
+
+/* Classic 8.2.9 usa Manrope; el Classic anterior de Garhis usaba Noto Sans. */
+body,
+html {
+  font-family: var(--garhis-font);
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.25em;
+  color: var(--garhis-text);
+}

@@ -1,0 +1,29 @@
+/* Fase 4 - Portada. Solo lo propio de la home; las tarjetas se tocan en la Fase 5. */
+#index #content.page-home { max-width: 100%; }
+#index #content.page-home > p:first-child { margin-bottom: 0; }
+#index .featured-products .products-section-title { text-align: center; margin: 1.5rem 0 .5rem; }
+#index .featured-products .section-subtitle { margin: 6px 0 14px; line-height: 1.7; text-align: center; color: var(--garhis-text); }
+#index .featured-products .all-product-link { color: var(--garhis-text); }
+#index .featured-products .all-product-link:hover { color: var(--garhis-primary); }
+
+/* Portada sobre fondo blanco, sin "tarjeta" ni sombra alrededor del contenido [C: captura de garhis.es del usuario].
+   El hero y el recuadro del h1 ocupan todo el ancho del contenedor. */
+#index #wrapper { background: #fff; box-shadow: none; }
+#index #content.page-home { box-shadow: none; padding: 0; background: transparent; }
+#index #content.page-home > section:first-of-type { max-width: none !important; }
+/* ps_customtext envuelve el HTML en #custom-text (padding 3.125rem en Classic); la web real lo pone directo en #content [C]. */
+#index #custom-text { padding: 0; text-align: left; }
+#index #custom-text > p:first-child { margin-bottom: 0; }
+/* Detalles vistos en la captura real: título en negrita, subtítulo alineado a la izquierda y en gris [C]. */
+#index .featured-products .products-section-title { font-weight: 700; font-size: 1.125rem; margin-top: 2.5rem; }
+#index .featured-products .section-subtitle { text-align: left; color: #7a7a7a; font-size: .875rem; }
+/* Enlace "Todas las novedades/productos": botón oscuro centrado [C]. */
+.featured-products .all-product-link { display: inline-block !important; float: none !important; align-self: center; text-align: center; border: 1px solid #00182A; border-radius: 4px; padding: 12px; background-color: #00182A; color: #fff !important; margin: 2rem auto; font-size: 1rem; }
+.featured-products .all-product-link i { display: none; }
+.featured-products .all-product-link:hover { color: #2fb5d2 !important; }
+.featured-products { display: flex; flex-direction: column; justify-content: center; }
+
+/* Párrafo del bloque de portada en gris, como el contenido de Classic (#content color #7a7a7a) [C captura] */
+#index #custom-text { color: #7a7a7a; }
+#index #custom-text h1 { color: #232323; }
+#index #custom-text p { color: #7a7a7a; }

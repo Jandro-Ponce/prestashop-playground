@@ -1,0 +1,45 @@
+/* Fase 7 - Pie de página. [C] = CSS público de garhis.es; [S] = adaptación propia. */
+
+/* Banda azul: mensaje + newsletter + redes */
+#footer div.footer_before { background-color: #1363A1; padding-top: 3rem; padding-bottom: 3rem; }                  /* [C] */
+#footer div.footer_before .container { background-color: transparent !important; }                                /* [C] */
+#footer div.footer_before .container .row { display: flex; justify-content: center; align-items: center; flex-direction: column; } /* [C] */
+#footer div.footer_before .container .row .mensaje { display: flex; justify-content: center; align-items: center; flex-direction: column; max-width: 80%; } /* [C] */
+#footer div.footer_before .container .row .mensaje_titulo { color: #fff; text-align: center; }                    /* [C] */
+#footer div.footer_before .container .row .mensaje_texto { color: #fff; font-weight: 700; font-size: .8rem; text-align: center; } /* [C] */
+#footer div.footer_before .container .row .block-social { display: flex; justify-content: center; align-items: center; } /* [C] */
+#footer div.footer_before .container .row .block-social ul li { margin: .5rem; border-radius: 50%; width: 3rem; height: 3rem; background-position: center; background-color: #2fb5d2; } /* [C] */
+
+/* Bloque oscuro con enlaces */
+#footer div.footer-container { margin-top: 0; padding-top: 2rem; padding-bottom: 2rem; background-color: #00182A; }  /* [C] padding móvil */
+#footer div.footer-container .row, #footer div.footer-container .title, #footer div.footer-container .wrapper,
+#footer div.footer-container a, #footer div.footer-container div.container, #footer div.footer-container li,
+#footer div.footer-container p, #footer div.footer-container span, #footer div.footer-container ul {
+  background-color: #00182A; color: #fff; border-bottom: none;                                                     /* [C] */
+}
+#footer div.footer-container a { font-weight: lighter; transition: .2s; cursor: pointer; }                         /* [C] */
+#footer div.footer-container a:hover { color: #2fb5d2; }                                                           /* [C] */
+#footer div.footer-container p.h3 a.text-uppercase { font-weight: 700; }                                           /* [C] */
+#footer div.block-contact div.title a.h3 { font-weight: 700; text-align: center !important; }                       /* [C] móvil */
+#footer .footer_logo { width: 5rem; height: 5rem; margin-bottom: 1rem; }                                           /* [C] */
+#footer .footer_logo img { max-width: 100%; height: auto; }                                                        /* [C] */
+@media (max-width: 991px) { .block-contact { padding-left: 1.5rem; } }                                              /* [C] */
+
+/* Reaseguro dentro del bloque oscuro: textos claros [S] (el real fuerza #000 sobre blanco; aquí el fondo es oscuro en nuestro CSS) */
+#footer .blockreassurance { background: transparent; }
+#footer .blockreassurance .block-title, #footer .blockreassurance p { color: #fff !important; }
+@media (max-width: 575px) {                                                                                         /* [C] */
+  .blockreassurance .block-icon { display: inline-block; height: 35px; float: left; margin: 10px; width: 35px; }
+  .blockreassurance .block-icon img, .blockreassurance .block-icon svg { height: 35px; width: 35px; }
+  .blockreassurance .block-title { display: inline-block; height: 35px; max-width: calc(100% - 55px); padding-top: 10px; }
+}
+
+/* Línea legal */
+#footer .footer_legal { background-color: #00182A; }                                                               /* [C] */
+#footer .footer_legal .row, #footer .footer_legal div.container { background-color: #00182A; }                     /* [C] */
+#footer .footer_legal a { color: #fff; transition: .2s; }                                                          /* [C] */
+#footer .footer_legal a:hover { color: #2fb5d2; }                                                                  /* [C] */
+#footer .footer_legal p { margin: 0; padding: .5rem 0 1rem; }                                                      /* [S] */
+
+/* Iconos de reaseguro: los SVG nativos son oscuros; sobre el fondo azul noche se invierten a blanco [S]. */
+#footer .blockreassurance .block-icon img, #footer .blockreassurance .block-icon svg { filter: brightness(0) invert(1); }

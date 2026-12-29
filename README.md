@@ -40,10 +40,10 @@ docker compose exec mysql mysql -uprestashop -plocal_db_2026 prestashop
 |---|---|---|
 | `classic` | `themes/classic/` | Original de PrestaShop. **No se toca** (idéntico al de la imagen). |
 | `garhis-base` | `themes/garhis-base/` | Tema **hijo** de classic (`parent: classic`). Recrea el diseño **actual** de garhis.es (ANTES). **v1 terminada** (tag `garhis-base-v1`). |
-| `garhis-modern` | — | Pendiente. |
+| `garhis-modern` | `themes/garhis-modern/` | Tema hijo de classic, **copia independiente de garhis-base v1** (v`0.1.0`). Idéntico al ANTES hasta que se apruebe una propuesta visual. Editable (montado en Docker). |
 
 Activar un tema: Back Office → Diseño → Tema y logotipo → "Utilizar este tema" en la tarjeta del tema.
-Ojo: activar un tema reaplica sus ajustes (hooks/módulos de `global_settings`) en la BD. Haz un dump antes si quieres poder volver atrás exacto.
+**Ojo: activar un tema reaplica los hooks de `global_settings` (los de Classic) y pisa la portada, el pie y la cabecera configurados por los seeds** (el catálogo, los módulos y el resto de la configuración no se tocan). Para cambiar de tema sin perder nada usa **`.\scripts\switch-theme.ps1 -Theme garhis-base|garhis-modern`**: hace copia de la BD, activa el tema, reaplica los seeds (idempotentes) y limpia la caché.
 
 ### Cómo funciona un tema hijo
 - `config/theme.yml` con `parent: classic` + `assets.use_parent_assets: true` (sin esto no carga el `theme.css` del padre).

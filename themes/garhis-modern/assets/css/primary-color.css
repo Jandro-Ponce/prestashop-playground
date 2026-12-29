@@ -1,0 +1,207 @@
+/*
+ * GENERADO por scripts/Build-PrimaryColor.ps1 a partir de themes/classic/assets/css/theme.css.
+ * NO EDITAR A MANO: se pierde al regenerar. Cambia el color en base.css (--garhis-primary).
+ * Sustituye el cian de Classic 8.2 (#24b9d7) por el primario de Garhis (#2fb5d2).
+ */
+a {
+  color:var(--garhis-primary);
+}
+a:focus,a:hover {
+  color:var(--garhis-primary-active);
+}
+.btn-primary,.btn-primary:hover {
+  background-color:var(--garhis-primary);
+}
+.btn-primary:hover {
+  background-color:var(--garhis-primary-hover);
+}
+.btn-primary.focus,.btn-primary:focus {
+  background-color:var(--garhis-primary-hover);
+}
+.btn-primary.active,.btn-primary:active,.open>.btn-primary.dropdown-toggle {
+  background-color:var(--garhis-primary-hover);
+}
+.btn-primary.active.focus,.btn-primary.active:focus,.btn-primary.active:hover,.btn-primary:active.focus,.btn-primary:active:focus,.btn-primary:active:hover,.open>.btn-primary.dropdown-toggle.focus,.open>.btn-primary.dropdown-toggle:focus,.open>.btn-primary.dropdown-toggle:hover {
+  background-color:var(--garhis-primary-active);
+}
+.btn-primary.disabled.focus,.btn-primary.disabled:focus,.btn-primary:disabled.focus,.btn-primary:disabled:focus {
+  background-color:var(--garhis-primary);
+}
+.btn-primary.disabled:hover,.btn-primary:disabled:hover {
+  background-color:var(--garhis-primary);
+}
+.btn-outline-primary {
+  color:var(--garhis-primary);
+  border-color:var(--garhis-primary);
+}
+.btn-outline-primary:hover {
+  background-color:var(--garhis-primary);
+  border-color:var(--garhis-primary);
+}
+.btn-outline-primary.focus,.btn-outline-primary:focus {
+  background-color:var(--garhis-primary);
+  border-color:var(--garhis-primary);
+}
+.btn-outline-primary.active,.btn-outline-primary:active,.open>.btn-outline-primary.dropdown-toggle {
+  background-color:var(--garhis-primary);
+  border-color:var(--garhis-primary);
+}
+.btn-outline-primary.active.focus,.btn-outline-primary.active:focus,.btn-outline-primary.active:hover,.btn-outline-primary:active.focus,.btn-outline-primary:active:focus,.btn-outline-primary:active:hover,.open>.btn-outline-primary.dropdown-toggle.focus,.open>.btn-outline-primary.dropdown-toggle:focus,.open>.btn-outline-primary.dropdown-toggle:hover {
+  background-color:var(--garhis-primary-active);
+}
+.btn-link {
+  color:var(--garhis-primary);
+}
+.btn-link:focus,.btn-link:hover {
+  color:var(--garhis-primary-active);
+}
+.dropdown-item.active,.dropdown-item.active:focus,.dropdown-item.active:hover {
+  background-color:var(--garhis-primary);
+}
+.nav-pills .nav-item.open .nav-link,.nav-pills .nav-item.open .nav-link:focus,.nav-pills .nav-item.open .nav-link:hover,.nav-pills .nav-link.active,.nav-pills .nav-link.active:focus,.nav-pills .nav-link.active:hover {
+  background-color:var(--garhis-primary);
+}
+.card-primary {
+  background-color:var(--garhis-primary);
+  border-color:var(--garhis-primary);
+}
+.card-outline-primary,.card-outline-secondary {
+  border-color:var(--garhis-primary);
+}
+.page-item.active .page-link,.page-item.active .page-link:focus,.page-item.active .page-link:hover {
+  background-color:var(--garhis-primary);
+  border-color:var(--garhis-primary);
+}
+.page-link {
+  color:var(--garhis-primary);
+}
+.page-link:focus,.page-link:hover {
+  color:var(--garhis-primary-active);
+}
+.tag-primary {
+  background-color:var(--garhis-primary);
+}
+.tag-primary[href]:focus,.tag-primary[href]:hover {
+  background-color:var(--garhis-primary-hover);
+}
+.list-group-item.active,.list-group-item.active:focus,.list-group-item.active:hover {
+  background-color:var(--garhis-primary);
+  border-color:var(--garhis-primary);
+}
+.bg-primary {
+  background-color:var(--garhis-primary)!important;
+}
+a.bg-primary:focus,a.bg-primary:hover {
+  background-color:var(--garhis-primary-hover)!important;
+}
+.text-primary {
+  color:var(--garhis-primary)!important;
+}
+a.text-primary:focus,a.text-primary:hover {
+  color:var(--garhis-primary-hover)!important;
+}
+#header .top-menu a[data-depth="0"]:hover,a:hover {
+  color:var(--garhis-primary);
+}
+.block_newsletter form input[type=text]:focus+button .search,.btn-unstyle:focus .expand-more,.search-widget form input[type=text]:focus+button .search {
+  color:var(--garhis-primary);
+}
+.form-control:focus {
+  outline:.1875rem solid var(--garhis-primary);
+}
+.input-group.focus {
+  outline:.1875rem solid var(--garhis-primary);
+}
+.bootstrap-touchspin .group-span-filestyle .btn-touchspin,.group-span-filestyle .bootstrap-touchspin .btn-touchspin,.group-span-filestyle .btn-default {
+  background:var(--garhis-primary);
+}
+.custom-radio input[type=radio]:checked+span {
+  background-color:var(--garhis-primary);
+}
+.carousel .carousel-control .icon-next:hover i,.carousel .carousel-control .icon-prev:hover i,.dropdown:hover .expand-more,.page-my-account #content .links a:hover i,.search-widget form button[type=submit] .search:hover,.top-menu .sub-menu a:hover {
+  color:var(--garhis-primary);
+}
+.dropdown-item:focus,.dropdown-item:hover {
+  color:var(--garhis-primary);
+}
+.search-widget form input[type=text]:focus {
+  outline:3px var(--garhis-primary) solid;
+}
+body#checkout a:hover {
+  color:var(--garhis-primary-active);
+}
+body#checkout section.checkout-step .address-item.selected {
+  border:var(--garhis-primary) 3px solid;
+}
+.product-miniature .highlighted-informations .quick-view:hover {
+  color:var(--garhis-primary);
+}
+.brands-sort .select-list:hover,.products-sort-order .select-list:hover,.suppliers-sort .select-list:hover {
+  background:var(--garhis-primary);
+}
+.facet-dropdown.open>.select-title {
+  border:3px solid var(--garhis-primary);
+}
+.facet-dropdown .select-list:hover {
+  background:var(--garhis-primary);
+}
+.pagination .current a {
+  color:var(--garhis-primary);
+}
+#subcategories ul li .subcategory-name:hover,.block-categories .arrows .arrow-down:hover,.block-categories .arrows .arrow-right:hover,.block-categories .collapse-icons .add:hover,.block-categories .collapse-icons .remove:hover,.cart-grid-body a.label:hover {
+  color:var(--garhis-primary);
+}
+#subcategories ul li:hover .subcategory-image a {
+  border:5px solid var(--garhis-primary);
+}
+.product-price {
+  color:var(--garhis-primary);
+}
+.tabs .nav-tabs .nav-link.active {
+  color:var(--garhis-primary);
+}
+.tabs .nav-tabs .nav-link.active,.tabs .nav-tabs .nav-link:hover {
+  border-bottom:var(--garhis-primary) 3px solid;
+}
+#product-modal .modal-content .modal-body .product-images img:hover {
+  border:var(--garhis-primary) 3px solid;
+}
+#blockcart-modal .product-name {
+  color:var(--garhis-primary);
+}
+.product-images>li.thumb-container .thumb.selected,.product-images>li.thumb-container .thumb:hover {
+  border:var(--garhis-primary) 3px solid;
+}
+.product-flags li.product-flag {
+  background:var(--garhis-primary);
+}
+.product-customization .product-message:focus {
+  outline:.1875rem solid var(--garhis-primary);
+}
+.block-promo .promo-input+button {
+  border:2px solid var(--garhis-primary);
+}
+.block-promo .promo-code-button.cancel-promo {
+  color:var(--garhis-primary);
+}
+.account-list a:hover,.block_newsletter form button[type=submit] .search:hover,.footer-container li a:hover {
+  color:var(--garhis-primary);
+}
+.block-social ul li:hover {
+  background-color:var(--garhis-primary);
+}
+.block_newsletter form input[type=text]:focus {
+  outline:3px var(--garhis-primary) solid;
+}
+.block_newsletter form input[type=email]:focus {
+  border:3px var(--garhis-primary) solid;
+}
+#header a:hover {
+  color:var(--garhis-primary);
+}
+#header .header-nav .cart-preview.active {
+  background:var(--garhis-primary);
+}
+#header .header-nav .blockcart a:hover {
+  color:var(--garhis-primary);
+}

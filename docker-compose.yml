@@ -46,6 +46,7 @@ services:
       # Solo los temas se editan desde VS Code (bind mounts sobre el volumen).
       - ./themes/classic:/var/www/html/themes/classic          # original, NO editar
       - ./themes/garhis-base:/var/www/html/themes/garhis-base  # tema hijo de classic
+      - ./themes/garhis-modern:/var/www/html/themes/garhis-modern  # tema hijo de classic: copia de garhis-base v1 para el rediseño
 
 volumes:
   mysql_data:

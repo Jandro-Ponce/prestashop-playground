@@ -1,0 +1,57 @@
+name: garhis-modern
+display_name: Garhis Modern
+version: 0.1.0
+author:
+  name: "Garhis (aprendizaje local)"
+  email: "noreply@example.com"
+  url: ""
+
+# Tema hijo: hereda TODO de classic (plantillas, assets, módulos, hooks, layouts).
+# Solo hay que crear en este tema los archivos que queramos sobrescribir.
+parent: classic
+
+assets:
+  # Imprescindible en un tema hijo: carga el theme.css/theme.js de classic.
+  # Sin esto la tienda se vería sin estilos.
+  use_parent_assets: true
+
+  # CSS propio. Se carga tras el theme.css de classic (priority 50) y en este orden.
+  # custom.css NO hace falta registrarlo: PrestaShop lo carga solo si existe.
+  css:
+    all:
+      - id: garhis-fonts
+        path: assets/css/fonts.css
+        media: all
+        priority: 900
+      - id: garhis-base
+        path: assets/css/base.css
+        media: all
+        priority: 910
+      - id: garhis-primary-color
+        path: assets/css/primary-color.css
+        media: all
+        priority: 920
+      - id: garhis-header
+        path: assets/css/header.css
+        media: all
+        priority: 930
+      - id: garhis-menu
+        path: assets/css/menu.css
+        media: all
+        priority: 940
+      - id: garhis-home
+        path: assets/css/home.css
+        media: all
+        priority: 950
+      - id: garhis-product-card
+        path: assets/css/product-card.css
+        media: all
+        priority: 960
+      - id: garhis-category
+        path: assets/css/category.css
+        media: all
+        priority: 970
+      - id: garhis-footer
+        path: assets/css/footer.css
+        media: all
+        priority: 980

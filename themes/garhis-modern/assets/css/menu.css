@@ -1,0 +1,42 @@
+/*
+ * garhis-base · Fase 3 — menú principal.
+ *
+ * Reglas de garhis.es para las clases BEM "menu-personalizado__*" [C] (ver modules/ps_mainmenu/ps_mainmenu.tpl).
+ * Los !important son necesarios: Classic fija el color con "#header .header-top a[data-depth="0"]",
+ * un selector más específico que éstos. Se mantienen igual que en el CSS real.
+ *
+ * Qué clase aparece en cada nivel (rareza real, replicada):
+ *   nivel 0 -> menu-principal   nivel 1 -> submenu-1   nivel 2 -> (ninguna, estilo Classic)   nivel 3 -> submenu-2
+ */
+@media (min-width: 575px) {
+  /* Panel desplegable por encima del contenido */
+  #_desktop_top_menu .menu-personalizado__desplegado { z-index: 110 !important; }
+
+  /* Nivel 0: Productos · Funko · Universos · Trading Card Games · Ofertas Frikis */
+  #_desktop_top_menu .menu-personalizado__menu-principal__opcion { z-index: 110; }
+  #_desktop_top_menu .menu-personalizado__menu-principal__link {
+    font-weight: lighter !important;
+    color: var(--garhis-night) !important;
+  }
+
+  /* Nivel 1: cursiva, con una flecha azul detrás */
+  #_desktop_top_menu .menu-personalizado__submenu-1__opcion { z-index: 110; }
+  #_desktop_top_menu .menu-personalizado__submenu-1__link {
+    font-style: italic !important;
+    color: var(--garhis-night) !important;
+  }
+  #_desktop_top_menu .menu-personalizado__submenu-1__link:after {
+    content: "\27A1";                  /* ➡ (en el CSS real aparece como "â¡" por un error de codificación) */
+    color: var(--garhis-blue);
+  }
+
+  /* Nivel 3 (clase "submenu-2") */
+  #_desktop_top_menu .menu-personalizado__submenu-2__opcion { z-index: 110; }
+  #_desktop_top_menu .menu-personalizado__submenu-2__link {
+    font-style: normal !important;
+    color: var(--garhis-night) !important;
+  }
+}
+
+/* Menú móvil: enlaces de los submenús sin negrita [C] */
+#header #_mobile_top_menu li .sub-menu a { font-weight: 400; }

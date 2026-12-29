@@ -1,0 +1,58 @@
+/* Fase 5 - Tarjeta de producto (.producto*) de garhis.es.
+ * [C] = valores tomados del CSS público de garhis.es (media queries 575 px). [S] = adaptaciones propias.
+ * Se carga después de theme.css de Classic. Classic estiliza `.product-miniature .thumbnail-container`, que ya no
+ * existe en la tarjeta, así que solo hay que cuidar el contenedor del corazón de la lista de deseos. */
+
+/* --- Lista --- */
+.productos { display: flex; justify-content: center; align-items: center; width: 100%; margin: 0; padding: 0; }  /* [C] */
+.productos_container { width: 100%; display: flex; justify-content: center; flex-wrap: wrap; margin: 0; padding: 0; } /* [C] */
+.producto { width: 250px; min-width: 250px; height: 360px; margin: 5px; }                                          /* [C] width: [S] fija el 250 que resulta del min-width real */
+.producto_container { width: 100%; height: 100%; position: relative; background-color: #fff; }                      /* [C] */
+
+/* --- Imagen --- */
+.producto_imagen { width: 100%; height: 220px; position: relative; box-sizing: border-box; }                        /* [C] móvil */
+.producto_imagen_link { display: block; width: 100%; height: 100%; }
+.producto_imagen_img { width: 100%; height: 100%; object-fit: contain; }                                            /* [S] el real usa height:auto; contain evita desbordes */
+
+/* --- Favorito (blockwishlist añade aquí su botón) --- */
+.producto_favorito { margin: .5rem; right: 0; display: flex; justify-content: flex-end; position: absolute; z-index: 100; } /* [C] */
+.producto_favorito .wishlist-button-add { box-shadow: none; z-index: 0; }                                           /* [C] */
+/* Neutraliza el estilo de .thumbnail-container de Classic para este contenedor (solo lo usa el JS de la lista de deseos) [S] */
+.producto .producto_container .producto_favorito.thumbnail-container {
+  position: absolute; width: auto; height: auto; margin: .5rem; background: transparent; box-shadow: none;
+}
+
+/* --- Descripción --- */
+.producto_descripcion { width: 100%; height: auto; display: flex; flex-direction: column; position: absolute; }     /* [C] */
+.producto_vista-rapida { display: none; }                                                                           /* [C] móvil */
+.producto_formulario { background-color: #fff; width: 100%; height: 42px; position: relative; margin: 0; }           /* [C] */
+.producto_formulario .add { width: 100% !important; }                                                               /* [C] */
+.producto_formulario .add-to-cart { box-shadow: none; width: 100% !important; }                                     /* [C] */
+.add-to-cart:disabled { background-color: #E0E0E0 !important; }                                                     /* [C] móvil */
+.producto_descripcion_titulo { margin: .7rem 0 0; text-align: center; text-transform: capitalize; }                 /* [S] basado en .product-title de Classic */
+.producto_descripcion_titulo a { color: #00182A !important; font-size: .875rem; font-weight: 400; }                 /* [C] color */
+.producto .product-price-and-shipping { text-align: center; color: #232323; font-weight: 700; }                     /* [S] */
+.producto .product-price-and-shipping .regular-price { color: #7a7a7a; font-weight: 400; text-decoration: line-through; margin-right: .3rem; }
+.producto .product-price-and-shipping .discount-product { display: none; }
+.producto_disponibilidad { position: absolute; width: 100%; bottom: -210%; margin-top: 0; font-size: .8rem; font-weight: 400; text-align: center; } /* [C] */
+.producto_disponibilidad--pocos { color: #F2994A; font-weight: 600; }   /* [C] color; peso 600 visto en captura */                                                                 /* [C] */
+.producto_disponibilidad--agotado { color: #E0E0E0; }                                                               /* [C] */
+
+/* --- Etiquetas --- */
+.producto .product-flags { display: flex !important; flex-direction: row !important; position: absolute !important; flex-wrap: wrap; max-width: 35%; } /* [C] */
+.producto .product-flag { padding: 2px 6px !important; font-size: 13px !important; margin-right: .5rem !important; } /* [C] */
+.producto .product-flag.new { background-color: #27AE60 !important; }                                               /* [C] */
+.producto .product-flag.discount,
+.producto .product-flag.discount-percentage,
+.producto .product-flag.discount-amount { background-color: #EB5757 !important; }                                   /* [C] */
+.producto .product-flag.preorder, .producto .product-flag.preventa { background-color: #F2994A !important; }        /* [C] */
+
+/* --- Escritorio y tablet (>= 575 px) --- */
+@media (min-width: 575px) {
+  .productos_container { width: 98%; }                                                                              /* [C] */
+  .producto_imagen { height: 175px; }                                                                               /* [C] */
+  /* [C] valores; [S] posición: en la captura real el botón queda pegado a la imagen, así que la vista rápida (opacity 0 → 1 al hover) se superpone a la imagen en vez de ocupar hueco */
+  .producto_vista-rapida { display: block; position: absolute; bottom: 100%; left: 0; background-color: #fff; width: 100%; height: 3rem; opacity: 0; transition: .5s; }
+  .producto_vista-rapida:hover { height: 3rem; opacity: 1; }
+  .producto_vista-rapida_link { display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; color: #7a7a7a; }
+}

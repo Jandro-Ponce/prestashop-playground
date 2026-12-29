@@ -261,3 +261,35 @@ Capturas reales aportadas por el usuario (escritorio: portada, categoría "Tradi
 - **Recursos originales no versionados**: `git ls-files` no contiene ningún `*-original.*` (ignorados por `.gitignore`).
 - **Copia de seguridad**: `backups/garhis-base-v1-<fecha>.sql` (volcado completo de la BD local) y `backups/garhis-base-v1-assets/` (logo y hero originales). Ignorados por Git: el tag **no** incluye datos de PrestaShop. Restaurar: `.\scripts\db-restore.ps1`.
 - Tag Git: `garhis-base-v1`. **Garhis Modern no se ha creado**: se espera a que el usuario defina la línea de diseño.
+
+---
+
+# Garhis Modern — creación del tema (v0.1.0)
+
+Objetivo: tener un tema `garhis-modern` **independiente** donde rediseñar, partiendo de Garhis Base v1 (tag `garhis-base-v1`, commit `59ac69b`). **No hay ningún cambio de diseño todavía.**
+
+## Qué se hizo
+1. Comprobado: repositorio limpio y tag `garhis-base-v1` sobre `HEAD`.
+2. Copia de `themes/garhis-base/` → `themes/garhis-modern/` (40 ficheros; comprobada idéntica por hash antes de editar).
+3. `config/theme.yml`: `name: garhis-modern`, `display_name: Garhis Modern`, `version: 0.1.0`, **`parent: classic`** (se mantiene Classic como padre; no es hijo de garhis-base). El `id: garhis-base` que aparece en la lista de CSS es solo el identificador del asset `base.css` (tokens), no una referencia al tema: se deja igual para no introducir cambios. Solo el comentario de `custom.css` se actualizó.
+4. `docker-compose.yml`: nuevo bind mount `./themes/garhis-modern:/var/www/html/themes/garhis-modern` (editable desde VS Code); contenedor recreado (`docker compose up -d`), datos intactos (volúmenes).
+5. `scripts/refresh-theme.ps1` admite `-Theme`; nuevo `scripts/switch-theme.ps1` (ver "Hallazgo").
+
+## Comprobaciones
+- **Back Office** (Diseño → Tema y logotipo, comprobado iniciando sesión con curl y leyendo la página): aparecen **Classic**, **Garhis Base** y **Garhis Modern**, cada uno con su `preview.png`.
+- **Mismo aspecto**: con Garhis Modern activo se compararon 9 páginas (portada, categoría con y sin descripción, búsqueda, ficha, CMS, contacto, login, carrito) con las capturadas con Base: HTML idéntico tras normalizar ids aleatorios del menú, tokens y la ruta del tema (**0 líneas distintas**), y capturas de portada y categoría a 1440 px con **0 píxeles distintos**. El CSS servido sale de `/themes/garhis-modern/`.
+- **Copias de seguridad**: `backups/pre-garhis-modern-20261229-213219.sql` (antes de empezar) y `backups/pre-switch-garhis-base-*.sql` (antes de volver a Base).
+- **Instantánea de la BD** antes/después (hooks por módulo y posición, módulos activos con versión, hash de toda `ps_configuration`, nº de productos/categorías/combinaciones/precios específicos/imágenes/CMS/bloques de enlaces/stock y hash de productos, categorías y enlaces del pie).
+
+## Hallazgo: cambiar de tema SÍ pierde la disposición de hooks
+Al ejecutar `prestashop:theme:enable garhis-modern` (equivale a "Utilizar este tema" del BO) cambiaron **solo los hooks**: se reaplicaron los de Classic (volvieron `ps_imageslider`, `ps_banner`, `ps_specials`, `ps_bestsellers` en la portada, `ps_languageselector`/`ps_currencyselector` en `displayNav2`, el reaseguro en `displayFooterBefore` y la lista de deseos en el pie). Motivo: los temas hijos heredan `global_settings` de Classic y PrestaShop los aplica al activar.
+- **No se vio afectado**: catálogo (44 productos, 27 categorías, 30 combinaciones, 5 descuentos, 44 imágenes, stock), CMS, bloques de enlaces del pie, módulos instalados/activos, ni un solo valor de `ps_configuration` (salvo los contadores de caché CSS/JS, que sube PrestaShop al limpiar cachés).
+- **Solución**: los seeds `02`–`06` son idempotentes y reponen la disposición en ~10 s. `scripts/switch-theme.ps1 -Theme <tema>` encadena: copia de la BD → `theme:enable` → seeds → limpieza de caché. Probado de Modern a Base: la instantánea final es idéntica a la inicial y las 4 páginas comparadas son iguales a las de referencia.
+- Alternativa descartada: declarar `global_settings` en el `theme.yml` de Modern. Sustituiría el bloque entero de Classic (tipos de imagen, módulos a habilitar…) y no serviría para Base, que no se debe modificar.
+
+## Estado al terminar
+Tema activo: **garhis-base**. Classic y garhis-base sin cambios (`git status` de ambas carpetas vacío; Classic sigue siendo idéntico a la imagen). Modern es una copia: cualquier edición posterior solo en `themes/garhis-modern/`.
+
+## Limitaciones
+- Cambiar de tema desde el BO (botón) sin usar el script pierde los hooks hasta repetir los seeds.
+- El estado visual "hover/modal/menú móvil" sigue sin revisarse (ver Fase 9).
