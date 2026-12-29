@@ -30,3 +30,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Recursos originales de Garhis: SOLO uso local, nunca versionar ---
+seed/assets/*-original.*

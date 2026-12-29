@@ -33,14 +33,18 @@ foreach (['ps_languageselector', 'ps_currencyselector'] as $name) {
     }
 }
 
-// BO: Diseño > Tema y logotipo > Logotipo de la cabecera. Logo PLACEHOLDER propio (no el de Garhis).
-$logoSrc = SEED_DIR . '/assets/garhis-demo-logo.png';
+// BO: Diseño > Tema y logotipo > Logotipo de la cabecera.
+// Logo ORIGINAL de Garhis si existe (seed/assets/garhis-logo-original.jpg: solo uso local, no versionado);
+// si no existe, o con GARHIS_BRAND=demo, logo placeholder propio. Los originales nunca se sobrescriben.
+$useOriginal = getenv('GARHIS_BRAND') !== 'demo' && is_file(SEED_DIR . '/assets/garhis-logo-original.jpg');
+$logoFile = $useOriginal ? 'garhis-logo-original.jpg' : 'garhis-demo-logo.png';
+$logoSrc = SEED_DIR . '/assets/' . $logoFile;
 if (is_file($logoSrc)) {
-    copy($logoSrc, _PS_IMG_DIR_ . 'garhis-demo-logo.png');
-    Configuration::updateValue('PS_LOGO', 'garhis-demo-logo.png');
-    Configuration::updateValue('PS_LOGO_MAIL', 'garhis-demo-logo.png');
-    Configuration::updateValue('PS_LOGO_INVOICE', 'garhis-demo-logo.png');
-    say('Logo placeholder establecido');
+    copy($logoSrc, _PS_IMG_DIR_ . $logoFile);
+    Configuration::updateValue('PS_LOGO', $logoFile);
+    Configuration::updateValue('PS_LOGO_MAIL', $logoFile);
+    Configuration::updateValue('PS_LOGO_INVOICE', $logoFile);
+    say('Logo establecido: ' . $logoFile . ($useOriginal ? ' (original)' : ' (placeholder)'));
 }
 Tools::clearSmartyCache();
 Media::clearCache();

@@ -11,7 +11,7 @@ param(
 $edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 if ($Mobile) { $Width = 500; $Height = 900 }   # 500 px = ancho mínimo de la ventana headless de Edge (tramo móvil <= 574 px)
 $url = "http://localhost:8080$Path"
-$profile = Join-Path $env:TEMP 'ps-edge-profile'
+$profile = Join-Path $env:TEMP ('ps-edge-profile-' + [guid]::NewGuid().ToString('N').Substring(0,8))   # perfil nuevo: evita CSS cacheado
 New-Item -ItemType Directory -Force (Split-Path $Out) | Out-Null
 if (Test-Path $Out) { Remove-Item $Out -Force }
 $args_ = @('--headless=new', '--disable-gpu', '--hide-scrollbars', "--user-data-dir=$profile",

@@ -15,7 +15,7 @@
 /* ---------- Escritorio / tablet (>= 575px) ---------- */
 @media (min-width: 575px) {
   #header { min-height: 130px; }                                                   /* [C] */
-  #header #_desktop_logo .logo { max-height: 62px; }                               /* [C] */
+  #header #_desktop_logo .logo { max-height: 62px; width: auto; height: auto; }                               /* [C] */
   #header #_desktop_top_menu { padding-top: 1rem !important; padding-left: 0 !important; }   /* [C] */
   #header .header-top { background-color: var(--garhis-white); padding-bottom: .1rem; }      /* [C] */
 
@@ -52,13 +52,13 @@
   #header .header-nav { margin-bottom: .5rem; background-color: var(--garhis-white); }       /* [C] */
   #header .header-nav .row { background-color: var(--garhis-white); }                        /* [C] */
   #header #menu-icon i.material-icons { font-size: 2.2rem; color: var(--garhis-blue); }      /* [C] */
-  #header #_mobile_logo .logo { max-height: 30px; }                                          /* [C] */
+  #header #_mobile_logo .logo { max-height: 30px; width: auto; height: auto; }                                          /* [C] */
 }
 
 /* ---------- Tablet horizontal (767 - 991px) ---------- */
 @media (min-width: 767px) and (max-width: 991px) {
   #header { min-height: 150px; }                                                             /* [C] */
-  #header #_desktop_logo .logo { margin-top: 1rem; max-height: 80px; }                       /* [C] */
+  #header #_desktop_logo .logo { margin-top: 1rem; max-height: 80px; width: auto; height: auto; }                       /* [C] */
   #search_widget { margin-top: -1rem; width: 100%; margin-bottom: .5rem; }                   /* [C] */
 }
 
@@ -66,7 +66,7 @@
 @media (max-width: 574px) {
   #header { min-height: 30px; border-bottom: solid rgba(0, 24, 42, .2) 1px; }               /* [C] */
   #header #menu-icon i.material-icons { font-size: 2.2rem; color: var(--garhis-blue); }      /* [C] */
-  #header #_mobile_logo .logo { max-height: 30px; }                                          /* [C] */
+  #header #_mobile_logo .logo { max-height: 30px; width: auto; height: auto; }                                          /* [C] */
   #search_widget form .ui-autocomplete-input,
   #search_widget form input[type="text"] { padding-left: 3rem; border-radius: .2rem; }       /* [C] */
   #search_widget form button { width: 2rem; height: 2rem; top: 7px; left: 10px; }            /* [S] mismo botón que en escritorio */

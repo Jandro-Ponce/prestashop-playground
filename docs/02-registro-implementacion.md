@@ -137,3 +137,16 @@ http://localhost:8080/es/ → imagen hero, recuadro con el h1, y dos secciones c
 - Anchos y espaciados de la home real sin captura: usé los de Classic ([?] hasta la auditoría de la Fase 9).
 - El pie "Todas las novedades" / "Todos los productos" se mantiene como en Classic; no confirmado en la web real (el HTML real contiene 2 `all-product-link`, sin verificar su posición).
 - El seed solo se ha probado reejecutando 04 de forma aislada; es idempotente (no duplica hooks ni asociaciones).
+
+## Fase 4b — Recursos originales (logo y hero) y ajustes de la portada
+
+### Decisiones
+- El usuario aportó el **logo original** (`seed/assets/garhis-logo-original.jpg`, 225×225) y el **hero original** (`garhis-hero-original.jpg`, 1376×768). Son **solo para uso local**: `.gitignore` excluye `seed/assets/*-original.*`, así que no entran en el repositorio.
+- `seed/02-store-config.php` (logo → `PS_LOGO`, `PS_LOGO_MAIL`, `PS_LOGO_INVOICE`) y `seed/04-home.php` (hero → `img/cms/`) usan el original **si existe**; si no, o con `-Brand demo`, el placeholder. Los scripts `New-Demo*.ps1` solo escriben `garhis-demo-*`, nunca los originales. Las dimensiones `width/height` del `<img>` del hero se leen del fichero (`getimagesize`).
+  - Volver al placeholder: `.\scripts\apply-store-config.ps1 -SkipBackup -Brand demo`.
+- Logo cuadrado: se añadió `width:auto;height:auto` a las reglas del logo en `header.css` (los atributos `width/height` del `<img>` lo deformaban al limitar solo `max-height`).
+- **Captura de escritorio de la web real (aportada por el usuario) — hallazgos [C]**: el buscador va en la **misma fila que el menú** (queda resuelto lo pendiente de la Fase 3); la portada sobre fondo blanco, sin "tarjeta" alrededor; hero y recuadro h1 al ancho completo del contenedor; título de sección en negrita y subtítulo a la izquierda en gris; etiqueta "NUEVO" en **verde** y botón de añadir a la cesta en **barra turquesa** al pie de la tarjeta (se aplicará en la Fase 5); **banda de PayPal** bajo la cabecera (módulo de terceros: no se replica; se valorará con un banner nativo `ps_banner` propio).
+- Las capturas locales usan ahora un perfil de Edge nuevo cada vez (`screenshot.ps1`): el perfil persistente cacheaba el CSS y ocultaba los cambios.
+
+### Cómo comprobarlo
+http://localhost:8080/es/ — logo cuadrado nítido, hero a ancho completo sin marco gris, en escritorio y a 500 px.

@@ -5,3 +5,15 @@
 #index .featured-products .section-subtitle { margin: 6px 0 14px; line-height: 1.7; text-align: center; color: var(--garhis-text); }
 #index .featured-products .all-product-link { color: var(--garhis-text); }
 #index .featured-products .all-product-link:hover { color: var(--garhis-primary); }
+
+/* Portada sobre fondo blanco, sin "tarjeta" ni sombra alrededor del contenido [C: captura de garhis.es del usuario].
+   El hero y el recuadro del h1 ocupan todo el ancho del contenedor. */
+#index #wrapper { background: #fff; box-shadow: none; }
+#index #content.page-home { box-shadow: none; padding: 0; background: transparent; }
+#index #content.page-home > section:first-of-type { max-width: none !important; }
+/* ps_customtext envuelve el HTML en #custom-text (padding 3.125rem en Classic); la web real lo pone directo en #content [C]. */
+#index #custom-text { padding: 0; text-align: left; }
+#index #custom-text > p:first-child { margin-bottom: 0; }
+/* Detalles vistos en la captura real: título en negrita, subtítulo alineado a la izquierda y en gris [C]. */
+#index .featured-products .products-section-title { font-weight: 700; font-size: 1.125rem; margin-top: 2.5rem; }
+#index .featured-products .section-subtitle { text-align: left; color: #7a7a7a; font-size: .875rem; }

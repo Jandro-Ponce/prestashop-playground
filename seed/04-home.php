@@ -20,15 +20,20 @@ $ctx->language = new Language((int) Configuration::get('PS_LANG_DEFAULT'));
 $ctx->employee = new Employee(1);
 function say(string $m): void { echo $m . PHP_EOL; }
 
-// 1) Imagen hero PLACEHOLDER -> img/cms/ (la real de Garhis está en /img/cms/, aquí ficticia).
-$heroSrc = __DIR__ . '/assets/garhis-demo-hero.png';
-if (!is_file($heroSrc)) { say('ERROR: falta seed/assets/garhis-demo-hero.png (scripts/New-DemoHero.ps1)'); exit(1); }
+// 1) Imagen hero -> img/cms/ (BO: Diseño > Páginas CMS / gestor de imágenes; la real vive en /img/cms/).
+//    Hero ORIGINAL de Garhis si existe (seed/assets/garhis-hero-original.jpg: solo uso local, no versionado);
+//    si no, o con GARHIS_BRAND=demo, el placeholder. Los originales nunca se sobrescriben.
+$useOriginal = getenv('GARHIS_BRAND') !== 'demo' && is_file(__DIR__ . '/assets/garhis-hero-original.jpg');
+$heroFile = $useOriginal ? 'garhis-hero-original.jpg' : 'garhis-demo-hero.png';
+$heroSrc = __DIR__ . '/assets/' . $heroFile;
+if (!is_file($heroSrc)) { say('ERROR: falta ' . $heroSrc . ' (scripts/New-DemoHero.ps1)'); exit(1); }
 @mkdir(_PS_IMG_DIR_ . 'cms', 0755, true);
-copy($heroSrc, _PS_IMG_DIR_ . 'cms/garhis-demo-hero.png');
-say('Hero copiado a img/cms/garhis-demo-hero.png');
+copy($heroSrc, _PS_IMG_DIR_ . 'cms/' . $heroFile);
+[$heroW, $heroH] = getimagesize($heroSrc);   // proporciones reales -> width/height evitan saltos de layout
+say("Hero copiado a img/cms/$heroFile ({$heroW}x{$heroH})" . ($useOriginal ? ' (original)' : ' (placeholder)'));
 
 // 2) Bloque de texto de portada (ps_customtext). HTML con estilos en línea, como el original [C].
-$html = '<p><img class="img-fluid" src="' . __PS_BASE_URI__ . 'img/cms/garhis-demo-hero.png" alt="" width="1376" height="768" /></p>'
+$html = '<p><img class="img-fluid" src="' . __PS_BASE_URI__ . 'img/cms/' . $heroFile . '" alt="" width="' . $heroW . '" height="' . $heroH . '" /></p>'
     . '<section style="max-width:1200px;margin:20px auto 24px auto;padding:18px;border:1px solid rgba(0,0,0,.08);border-radius:10px;text-align:center;">'
     . '<h1 style="font-size:28px;line-height:1.25;margin:0 0 8px 0;font-weight:800;text-align:center;">Tienda de merchandising para coleccionistas.</h1>'
     . '<p style="margin:0;line-height:1.7;text-align:center;">Bienvenidos a la tienda de demostración local de merchandising y juegos de cartas coleccionables. '
