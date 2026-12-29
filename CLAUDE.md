@@ -1,0 +1,40 @@
+# CLAUDE.md — PrestaShop Playground (preparación del proyecto Garhis)
+
+## Propósito
+Entorno local de **aprendizaje** de PrestaShop. El objetivo real futuro es el **rediseño visual** de https://garhis.es
+(tienda de TCG de Valencia, PrestaShop, tema `garhis-theme`, versión de PS desconocida), conservando backend, datos,
+módulos, URLs y SEO. Aún no hay accesos a Garhis.
+
+## Reglas
+- **Nunca** acceder ni modificar la tienda de producción de Garhis. Esta carpeta es independiente.
+- No versionar credenciales, `.env`, volcados SQL ni datos personales. Credenciales locales ficticias.
+- No editar `theme.css` ni `assets/cache/` (compilados). Usar `custom.css` y plantillas `.tpl`.
+- No eliminar ni modificar archivos ajenos a la tarea (p. ej. `.qodo/`).
+- No reconstruir el frontend con React/Next ni migrar de CMS: el enfoque es tema Smarty + CSS.
+- Nueva funcionalidad = fuera de alcance de Garhis (se presupuesta aparte).
+
+## Usuario
+Desarrollador backend (NestJS/TS/TypeORM/Postgres/Docker). No explicar programación, Git o BD básicos;
+sí PrestaShop, PHP, Smarty, módulos, hooks y temas. Windows 10 + PowerShell + VS Code. Idioma: español.
+Trabajar paso a paso, verificar cada fase, explicar qué se crea y por qué, documentar decisiones.
+
+## Stack local
+- `prestashop/prestashop:8.2.9-8.1-apache` (PS 8.2.9, PHP 8.1), `mysql:8.0`, Docker Compose.
+- Front http://localhost:8080 · Back http://localhost:8080/admin-dev · ver `.env` (ficticio).
+- PS en volumen Docker `prestashop_data` (no en OneDrive, por rendimiento). Solo `themes/classic` está montado (bind) para editar.
+
+## Decisiones tomadas
+- Versión de imagen fijada (no `latest`) para reproducibilidad. Existe PS 9.x en Docker Hub, pero Garhis parece ser 1.7/8.
+- Bind mount solo del tema, no de todo PS: OneDrive + miles de archivos = lento.
+- `PS_SMARTY_FORCE_COMPILE=2` y `PS_SMARTY_CACHE=0` en BD para ver cambios de `.tpl` al instante (con 0 no se recompilaba).
+- Classic empaquetado no trae `_dev/`/SCSS; para SCSS usar el repo `PrestaShop/classic-theme` (Node 20 disponible vía Docker).
+- El HTML del tema se comprime: los comentarios `<!-- -->` no aparecen en la salida.
+
+- Tres temas previstos: `classic` (intacto, verificado por hash contra la imagen), `garhis-base` (hijo de classic, creado y visible en el BO, **no activado**), `garhis-modern` (pendiente).
+- `garhis-base` es tema hijo (no copia): mínimo código propio, aprende la herencia y se parece a cómo Garhis probablemente derivó de Classic. Si la auditoría real muestra que `garhis-theme` es una copia, se reevaluará.
+- Nunca dejar archivos de prueba en `themes/classic/`.
+
+## Siguientes pasos (Fase 4, progresivo)
+1. Tour del Back Office y gestión de productos/categorías. 2. Estructura de carpetas. 3. Colores y estilos (`custom.css`).
+4. Cabecera. 5. Footer. 6. Home. 7. Tarjetas de producto. 8. Ficha de producto. 9. Child theme. 10. Export/import de tema.
+11. Comprobar que carrito, checkout y módulos siguen funcionando.

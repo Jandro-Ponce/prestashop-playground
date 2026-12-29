@@ -1,0 +1,15 @@
+# Los archivos se montan en contenedores Linux: mantener siempre LF,
+# aunque Git en Windows tenga core.autocrlf activado.
+* text=auto eol=lf
+
+# Binarios: no tocar
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.eot  binary

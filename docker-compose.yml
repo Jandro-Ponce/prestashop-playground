@@ -1,0 +1,52 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  prestashop:
+    # Versión fijada (PS 8.2.9 + PHP 8.1) para que el entorno sea reproducible.
+    image: prestashop/prestashop:8.2.9-8.1-apache
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      DB_SERVER: mysql
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWD: ${DB_PASSWD}
+      PS_INSTALL_AUTO: 1
+      PS_DOMAIN: localhost:8080
+      PS_ENABLE_SSL: 0
+      PS_LANGUAGE: es
+      PS_COUNTRY: ES
+      PS_FOLDER_ADMIN: admin-dev
+      PS_FOLDER_INSTALL: install-dev
+      PS_ERASE_INSTALL_FOLDER: 1
+      PS_DEV_MODE: 1
+      ADMIN_MAIL: ${ADMIN_MAIL}
+      ADMIN_PASSWD: ${ADMIN_PASSWD}
+    volumes:
+      # Todo PrestaShop vive en un volumen Docker (rápido, y fuera de OneDrive).
+      - prestashop_data:/var/www/html
+      # Solo los temas se editan desde VS Code (bind mounts sobre el volumen).
+      - ./themes/classic:/var/www/html/themes/classic          # original, NO editar
+      - ./themes/garhis-base:/var/www/html/themes/garhis-base  # tema hijo de classic
+
+volumes:
+  mysql_data:
+  prestashop_data:

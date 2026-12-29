@@ -1,0 +1,28 @@
+# --- Credenciales / entorno ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Copias de base de datos (pueden contener datos personales) ---
+*.sql
+*.sql.gz
+*.sql.zip
+*.dump
+backups/
+
+# --- Cachés y logs ---
+var/
+cache/
+*.log
+
+# --- Dependencias / builds locales ---
+node_modules/
+
+# --- Herramientas de editor y SO ---
+.qodo/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

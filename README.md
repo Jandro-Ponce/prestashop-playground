@@ -1,0 +1,76 @@
+# PrestaShop Playground
+
+Entorno local **de aprendizaje** (PrestaShop 8.2.9 + PHP 8.1 + MySQL 8.0, tema Classic, datos de demo en español).
+No tiene ninguna relación con la tienda de producción de Garhis.
+
+## Arranque
+
+```powershell
+cp .env.example .env     # solo la primera vez
+docker compose up -d     # la 1ª vez instala PrestaShop solo (~2-3 min)
+docker compose logs -f prestashop
+```
+
+| Qué | URL |
+|---|---|
+| Front Office | http://localhost:8080 |
+| Back Office | http://localhost:8080/admin-dev |
+
+Credenciales del Back Office (ficticias, solo local): `admin@example.com` / `LocalDemo2026!` (ver `.env`).
+
+## Comandos habituales
+
+```powershell
+docker compose stop                  # parar (conserva datos)
+docker compose down                  # quitar contenedores (conserva datos)
+docker compose down -v               # ¡BORRA BD y archivos! reinstala de cero
+docker compose exec -u www-data prestashop php bin/console cache:clear
+docker compose exec mysql mysql -uprestashop -plocal_db_2026 prestashop
+```
+
+## Dónde está cada cosa
+
+- **Todo PrestaShop** vive en el volumen Docker `prestashop_data` (`/var/www/html` en el contenedor). No está en la carpeta del proyecto a propósito: está dentro de OneDrive y miles de archivos de PHP/caché lo harían lentísimo.
+- **Los temas** se editan desde VS Code: [themes/classic/](themes/classic/) y [themes/garhis-base/](themes/garhis-base/) están montados en `/var/www/html/themes/` (bind mounts). Un tema nuevo necesita su línea en `docker-compose.yml` + `docker compose up -d`.
+- **Base de datos**: volumen `mysql_data`.
+
+## Temas del proyecto
+
+| Tema | Carpeta | Estado |
+|---|---|---|
+| `classic` | `themes/classic/` | Original de PrestaShop. **No se toca** (idéntico al de la imagen). |
+| `garhis-base` | `themes/garhis-base/` | Tema **hijo** de classic (`parent: classic`). Aproximará el diseño actual de Garhis. |
+| `garhis-modern` | — | Pendiente. |
+
+Activar un tema: Back Office → Diseño → Tema y logotipo → "Utilizar este tema" en la tarjeta del tema.
+Ojo: activar un tema reaplica sus ajustes (hooks/módulos de `global_settings`) en la BD. Haz un dump antes si quieres poder volver atrás exacto.
+
+### Cómo funciona un tema hijo
+- `config/theme.yml` con `parent: classic` + `assets.use_parent_assets: true` (sin esto no carga el `theme.css` del padre).
+- PrestaShop busca cada plantilla primero en el hijo y, si no existe, en el padre. Para cambiar `templates/_partials/footer.tpl` basta con crear ese mismo path en `garhis-base/templates/` (se copia el del padre y se edita). Igual para `modules/<modulo>/...`.
+- `assets/css/custom.css` del hijo se carga tras `theme.css`.
+- Los `.tpl` de classic no se copian de antemano: el hijo solo contiene lo que sobrescribe.
+- Con `parent`, `theme.yml` del hijo se fusiona de forma **superficial** con el del padre: si el hijo define `meta:` o `global_settings:`, reemplaza el bloque entero del padre.
+
+## Flujo de edición del tema (aplica a `garhis-base`)
+
+| Quiero cambiar... | Edito... |
+|---|---|
+| Estilos | `themes/classic/assets/css/custom.css` (se carga solo, después de `theme.css`) |
+| HTML de una zona | `themes/classic/templates/**/*.tpl` (Smarty) |
+| Plantilla de un módulo | `themes/classic/modules/<modulo>/...` (override de las vistas del módulo) |
+| Configuración del tema | `themes/classic/config/theme.yml` |
+
+Guardas → recargas el navegador. No hace falta reiniciar nada.
+
+Ajustes de desarrollo aplicados (en BD, `ps_configuration`): `PS_SMARTY_FORCE_COMPILE=2` y `PS_SMARTY_CACHE=0`
+(recompilar plantillas siempre). Equivale a *Parámetros avanzados → Rendimiento* en el Back Office.
+Si se recrea la BD (`down -v`) hay que repetirlo.
+
+> El paquete de Classic **no incluye `_dev/` (SCSS)**, solo el `theme.css` compilado. No edites `theme.css` ni `assets/cache/`:
+> usa `custom.css`. El SCSS original está en https://github.com/PrestaShop/classic-theme (se verá más adelante).
+
+## Notas
+
+- Versión de PrestaShop fijada en `docker-compose.yml`. La versión real de Garhis es desconocida; cuando se sepa, habrá que replicarla.
+- Los emails y pagos reales no están configurados: no hay riesgo de enviar nada.
