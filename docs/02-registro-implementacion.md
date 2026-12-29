@@ -150,3 +150,32 @@ http://localhost:8080/es/ → imagen hero, recuadro con el h1, y dos secciones c
 
 ### Cómo comprobarlo
 http://localhost:8080/es/ — logo cuadrado nítido, hero a ancho completo sin marco gris, en escritorio y a 500 px.
+
+## Fase 5 — Tarjeta de producto
+
+### Decisiones y hallazgos
+- **Marcado de garhis.es [C]**: `.producto > article.producto_container.js-product-miniature` con `.producto_imagen`, `.producto_descripcion` (vista rápida en hover, **formulario "Añadir a la cesta" dentro de la tarjeta**, título, precio), `.producto_favorito` y `ul.product-flags`. Lista: `.productos > .productos_container`. Se replica en dos overrides del tema: `templates/catalog/_partials/miniatures/product.tpl` y `templates/catalog/_partials/productlist.tpl` (este último es el que usan portada, categorías, búsqueda y relacionados, así que una sola plantilla cubre todos los listados).
+- **Funcionalidad nativa conservada**: el botón usa `data-button-action="add-to-cart"` dentro de un `<form>` con `token`, `id_product`, `id_product_attribute`, `qty` → el JS del núcleo lo envía por AJAX al `CartController` (sin código propio; se abre el modal del carrito). Se envía `id_product_attribute` (la combinación por defecto del listado) y la cantidad mínima. Vista rápida: `a.quick-view[data-link-action=quickview]` + `data-id-product` en el `article`. Botón deshabilitado si el producto no se puede añadir (sin stock sin pedidos, personalizable) con el gris `#E0E0E0` real. Se evitan los `id` duplicados que emite la plantilla real.
+- **Lista de deseos**: el JS de `blockwishlist` añade el corazón dentro de `.thumbnail-container` de cada `.js-product-miniature`. El `div.producto_favorito` lleva también esa clase (neutralizada en CSS) para que el módulo funcione sin tocarlo.
+- **Disponibilidad**: `producto_disponibilidad--pocos` (naranja) / `--agotado` (gris) con el mensaje nativo de PrestaShop ("Últimas unidades en stock"); el real dice "Quedan N en stock" [C], texto que depende de la configuración de stock/traducción [S].
+- **Etiquetas [C]**: Nuevo `#27AE60`, descuento `#EB5757`, preventa `#F2994A`; fila horizontal arriba a la izquierda, 13 px.
+- **Medidas [C]**: tarjeta 250×360 px (margen 5), imagen 175 px (≥575 px) / 220 px (móvil); vista rápida de 3 rem con `opacity:0` que aparece al pasar el ratón; botón de 42 px a ancho completo.
+- **Desviación [S]**: en la imagen uso `object-fit: contain` a altura fija (el real usa `height:auto`, que desborda con imágenes cuadradas). Las imágenes del catálogo demo son cuadradas y muestran márgenes blancos.
+- Títulos truncados a 30 caracteres como en Classic (`truncate:30`); el CSS capitaliza como Classic. El real muestra el título tal cual está en BD.
+
+### Ficheros
+`themes/garhis-base/templates/catalog/_partials/productlist.tpl` · `…/miniatures/product.tpl` · `assets/css/product-card.css` · `config/theme.yml` (registra product-card.css).
+
+### Configuración en PrestaShop
+Ninguna adicional (usa módulos nativos ya instalados: carrito, `blockwishlist`, vista rápida).
+
+### Cómo comprobarlo
+- Portada http://localhost:8080/es/ : tarjetas 250 px con etiqueta verde, corazón, barra turquesa "Añadir a la cesta" bajo la imagen, título y precio. Pasa el ratón sobre la zona entre la imagen y el botón: "Vista rápida".
+- Pulsa el botón: el contador del carrito sube y se abre el modal.
+- Búsqueda `?s=booster` y categorías usan la misma tarjeta.
+- Verificado por HTTP: añadir desde tarjeta (producto simple y con combinación, `success=true` y `id_product_attribute` correcto), carrito 200, búsqueda (5 tarjetas), categoría (200). Captura 1440 px.
+
+### Limitaciones
+- Sin captura real de la tarjeta a tamaño completo no puedo afinar el recorte de imagen ni el hueco de 3 rem de la vista rápida [?].
+- La hover de vista rápida y el modal del carrito no se han comprobado visualmente (solo HTML/CSS).
+- Móvil: comprobado el CSS, no una captura de la rejilla completa (la ventana mínima de Edge headless es 500×900).
