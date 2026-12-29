@@ -47,3 +47,7 @@ assets:
         path: assets/css/product-card.css
         media: all
         priority: 960
+      - id: garhis-category
+        path: assets/css/category.css
+        media: all
+        priority: 970

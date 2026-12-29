@@ -179,3 +179,23 @@ Ninguna adicional (usa módulos nativos ya instalados: carrito, `blockwishlist`,
 - Sin captura real de la tarjeta a tamaño completo no puedo afinar el recorte de imagen ni el hueco de 3 rem de la vista rápida [?].
 - La hover de vista rápida y el modal del carrito no se han comprobado visualmente (solo HTML/CSS).
 - Móvil: comprobado el CSS, no una captura de la rejilla completa (la ventana mínima de Edge headless es 500×900).
+
+## Fase 6 — Listado de categoría
+
+### Decisiones y hallazgos
+- **Columna izquierda [C]**: el real sustituye el bloque de categorías por uno propio: `div.block-categories.categorias` con la categoría **actual** como título (`.categorias_actual`, mayúsculas, 1,5 rem) y sus hijas (`categorias_opcion_nivel-1`, nietas `…-nivel-2`) con +/− en azul `#1363A1`. Se replica en `modules/ps_categorytree/views/templates/hook/ps_categorytree.tpl` (copia de Classic + clases). Config nativa: raíz = categoría actual, profundidad 2 (`seed/05-category.php`; BO: ps_categorytree → Configurar).
+- **Sin recuadro "Subcategorías"**: el HTML real no lo emite → override de `catalog/listing/category.tpl` que vacía el bloque `subcategory_list` (el resto es Classic).
+- **Cabecera de categoría oculta [C]**: el CSS real tiene `.block-category{display:none}` (título y descripción están en el HTML pero no se ven). Se replica el CSS; se conserva el `<h1>` de Classic (el real usa `<p class="h1">`, peor para SEO: desviación consciente [S]).
+- **CSS [C]** (`assets/css/category.css`): paginación sin sombra con flechas azules, selector de orden con borde de 0,2 rem, filtros (`#search_filters`, botón de filtros móvil con fondo `rgba(19,99,161,.1)`), `#wrapper{padding-top:1rem}`.
+- **Orden por defecto**: el real muestra "Elige" y ordena por novedad (inferido), igual que aquí (`PS_PRODUCTS_ORDER_BY=2`, `WAY=1`; ver Fase 0). Las opciones del desplegable son las nativas.
+- **Portada**: el enlace "Todas las novedades/productos" pasa a botón oscuro centrado (`section .all-product-link` real, adaptado a `.featured-products`).
+
+### Ficheros
+`themes/garhis-base/modules/ps_categorytree/…/ps_categorytree.tpl` · `templates/catalog/listing/category.tpl` · `assets/css/category.css` · `assets/css/home.css` · `seed/05-category.php` · `config/theme.yml`.
+
+### Cómo comprobarlo
+http://localhost:8080/es/21-trading-card-games : "TRADING CARD GAMES" y sus hijas a la izquierda (Magic con "+" azul), "Hay 36 productos", selector "Ordenar por: Elige", rejilla de 3 columnas con la tarjeta de la Fase 5. Paginación al final (21 + 15). Verificado: 21 tarjetas en la primera página, sin bloque de subcategorías, búsqueda y Funko 200.
+
+### Limitaciones
+- Facetas (ps_facetedsearch) sin configurar: el real tampoco mostraba filtros en la captura analizada.
+- Desplegable de orden y paginación revisados por HTML/CSS, no con captura de su estado abierto.

@@ -1,0 +1,33 @@
+/* Fase 6 - Listado de categoría. [C] = valores del CSS público de garhis.es; [S] = adaptación propia. */
+#wrapper { padding-top: 1rem; }                                                           /* [C] */
+
+/* Bloque de categorías de la columna izquierda (override de ps_categorytree) */
+.categorias { box-shadow: none; margin-bottom: 0; }                                        /* [C] */
+.categorias .material-icons.add, .categorias .material-icons.remove { color: #1363A1; }    /* [C] */
+.categorias_actual { font-size: 1.5rem; }                                                  /* [C] */
+.categorias_opcion a { font-weight: normal !important; }                                   /* [C] */
+
+/* Cabecera de categoría: el real la oculta (.block-category{display:none}) y deja el h1 del breadcrumb/SEO [C] */
+.block-category { display: none; }
+
+/* Orden y total de productos */
+.products-sort-order { max-width: 92%; }                                                   /* [C] */
+#js-product-list-top .products-sort-order button { border-radius: .2rem; box-shadow: none; } /* [C] */
+
+/* Paginación */
+#js-product-list .pagination ul { box-shadow: none; }                                      /* [C] */
+#js-product-list .pagination ul li a { font-weight: lighter !important; }                  /* [C] */
+#js-product-list .pagination .material-icons { color: #1363A1; }                           /* [C] */
+#js-product-list .up a { border-radius: .2rem; box-shadow: none !important; }              /* [C] */
+
+/* Filtros (ps_facetedsearch) */
+#search_filter_toggler { background-color: rgba(19,99,161,.1); box-shadow: none; border-radius: .2rem; }       /* [C] */
+#search_filter_controls button.ok { background-color: rgba(19,99,161,.1); box-shadow: none; border-radius: .2rem; } /* [C] */
+#_mobile_search_filters_clear_all button.js-search-filters-clear-all { border-radius: .2rem; box-shadow: none; }   /* [C] */
+#search_filters { box-shadow: none; }                                                      /* [C] */
+#search_filters .ps-shown-by-js { border: 1px solid #232323; border-radius: .2rem; }       /* [C] */
+#search_filters .ps-shown-by-js .checkbox-checked { font-weight: 700; color: #1363A1; }    /* [C] */
+#search_filters .dropdown { border-radius: .2rem; }                                        /* [C] */
+#search_filters .dropdown-menu { max-height: 200px; overflow: scroll; }                    /* [C] */
+#js-active-search-filters { border-radius: .2rem; background-color: rgba(224,224,224,.8); } /* [C] */
+#js-active-search-filters .filter-block { border-radius: .2rem; box-shadow: none !important; } /* [C] */

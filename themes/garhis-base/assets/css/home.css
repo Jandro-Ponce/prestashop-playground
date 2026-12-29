@@ -17,3 +17,8 @@
 /* Detalles vistos en la captura real: título en negrita, subtítulo alineado a la izquierda y en gris [C]. */
 #index .featured-products .products-section-title { font-weight: 700; font-size: 1.125rem; margin-top: 2.5rem; }
 #index .featured-products .section-subtitle { text-align: left; color: #7a7a7a; font-size: .875rem; }
+/* Enlace "Todas las novedades/productos": botón oscuro centrado [C]. */
+.featured-products .all-product-link { display: inline-block !important; float: none !important; align-self: center; text-align: center; border: 1px solid #00182A; border-radius: 4px; padding: 12px; background-color: #00182A; color: #fff !important; margin: 2rem auto; font-size: 1rem; }
+.featured-products .all-product-link i { display: none; }
+.featured-products .all-product-link:hover { color: #2fb5d2 !important; }
+.featured-products { display: flex; flex-direction: column; justify-content: center; }
