@@ -14,3 +14,20 @@ assets:
   # Imprescindible en un tema hijo: carga el theme.css/theme.js de classic.
   # Sin esto la tienda se vería sin estilos.
   use_parent_assets: true
+
+  # CSS propio. Se carga tras el theme.css de classic (priority 50) y en este orden.
+  # custom.css NO hace falta registrarlo: PrestaShop lo carga solo si existe.
+  css:
+    all:
+      - id: garhis-fonts
+        path: assets/css/fonts.css
+        media: all
+        priority: 900
+      - id: garhis-base
+        path: assets/css/base.css
+        media: all
+        priority: 910
+      - id: garhis-primary-color
+        path: assets/css/primary-color.css
+        media: all
+        priority: 920
