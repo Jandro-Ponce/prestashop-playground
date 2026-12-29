@@ -88,3 +88,28 @@ http://localhost:8080/es/ en escritorio: barra azul con "Llámenos: +34 900 000 
 
 ### Limitaciones
 Sin capturas reales no he podido comparar proporciones de logo ni tipografía de la barra; solo se aplicaron valores del CSS. El menú (fase 3) aún no existe, así que el espacio central de la cabecera está vacío.
+
+## Fase 3 — Menú principal
+
+### Decisiones y hallazgos
+- **El menú real es un override de `ps_mainmenu` con clases BEM** `menu-personalizado__*` [C]. Se replica en `modules/ps_mainmenu/ps_mainmenu.tpl` (copia de Classic + cambios mínimos de clase, marcados `GARHIS-BASE`).
+- **Rareza replicada a propósito [C]**: la clase BEM se aplica solo en los niveles 0 (`menu-principal`), 1 (`submenu-1`) y 3 (`submenu-2`); el nivel 2 conserva las clases de Classic. Se extrajo contando `<a>/<ul>/<li>` por `data-depth` en el HTML real y se comprobó que nuestro HTML produce las mismas proporciones (5 enlaces de nivel 0, 4 paneles `desplegado`, BEM en 0/1/3, ninguno en 2).
+- **No replicado**: los atributos `id` y `data-depth` duplicados que emite la plantilla real (HTML inválido; los navegadores ignoran el segundo y no hay efecto visual).
+- **Estructura de entradas (BO, no código)**: Productos, Funko, Universos y Trading Card Games como categorías, y **Ofertas Frikis** como enlace personalizado a `productos-rebajados?order=product.price.desc`. Se aplica con `seed/03-menu.php` (clase `Ps_MenuTopLinks` del módulo, no `MenuTopLinks`: se renombró). En el BO: Diseño → Menú principal.
+- **Los CSS reales del menú son 8 reglas** (todas ≥575 px, con `!important` necesarios porque Classic usa `#header .header-top a[data-depth="0"]`, más específico) + 1 regla móvil. El resto de diferencias con Classic 8.2.9 en el CSS del menú (popover, tether…) son del Classic *antiguo*, no personalizaciones de Garhis; no se tocan.
+- El CSS real contiene un error de codificación (`content:"â¡"`); aquí se escribe la flecha correcta (`\27A1`, ➡). Visual: la flecha tras los elementos de nivel 1 es la intención original.
+- Nuestro árbol tiene menos categorías que el real (25 frente a ~160), así que los paneles son más pequeños. La profundidad (4 niveles: Productos → Trading Card Games → Magic → Play Booster) sí reproduce el patrón 0/1/2/3.
+
+### Ficheros
+`themes/garhis-base/modules/ps_mainmenu/ps_mainmenu.tpl` · `assets/css/menu.css` · `config/theme.yml` (registra menu.css) · `seed/03-menu.php` · `scripts/apply-store-config.ps1` (ahora ejecuta en orden todos los `seed/0N-*.php`).
+
+### Configuración en PrestaShop
+`MOD_BLOCKTOPMENU_ITEMS = CAT<Productos>,CAT<Funko>,CAT<Universos>,CAT<TCG>,LNK<Ofertas Frikis>` + 1 enlace personalizado (`ps_linksmenutop`). La caché del menú (`var/cache/<env>/ps_mainmenu`) se vacía con `cache:clear`.
+
+### Cómo comprobarlo
+http://localhost:8080/es/ → bajo el logo: PRODUCTOS · FUNKO · UNIVERSOS · TRADING CARD GAMES · OFERTAS FRIKIS en azul noche. Pasa el ratón por *Productos* o *Trading Card Games*: aparece el panel con cursiva y la flecha azul en el nivel 1. En DevTools → Elements, las clases `menu-personalizado__*` aparecen en los `<ul>/<li>/<a>` de niveles 0, 1 y 3.
+
+### Limitaciones
+- **No he podido capturar el estado hover** (el panel desplegable) con Edge headless; está verificado por HTML y por las reglas CSS, no visualmente. Pendiente de comprobación a ojo.
+- **Posición del buscador**: a 1440 px nuestro buscador queda en la misma fila que el menú; las notas previas lo describen "en segunda línea" en la web real. A 900 px sí baja de línea. Sin captura de escritorio real no puedo decidir cuál es fiel [?].
+- Menú móvil (icono hamburguesa y acordeón) no revisado visualmente.

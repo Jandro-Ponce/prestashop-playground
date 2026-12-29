@@ -35,3 +35,7 @@ assets:
         path: assets/css/header.css
         media: all
         priority: 930
+      - id: garhis-menu
+        path: assets/css/menu.css
+        media: all
+        priority: 940
