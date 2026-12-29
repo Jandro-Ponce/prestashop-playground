@@ -22,3 +22,8 @@
 .featured-products .all-product-link i { display: none; }
 .featured-products .all-product-link:hover { color: #2fb5d2 !important; }
 .featured-products { display: flex; flex-direction: column; justify-content: center; }
+
+/* Párrafo del bloque de portada en gris, como el contenido de Classic (#content color #7a7a7a) [C captura] */
+#index #custom-text { color: #7a7a7a; }
+#index #custom-text h1 { color: #232323; }
+#index #custom-text p { color: #7a7a7a; }

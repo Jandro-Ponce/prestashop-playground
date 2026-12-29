@@ -66,8 +66,8 @@
                 {l s='Añadir a la cesta' d='Shop.Theme.Garhis'}
               </button>
             </div>
-            {if $product.availability == 'last_remaining_items' && !empty($product.availability_message)}
-              <span class="producto_disponibilidad"><span class="producto_disponibilidad--pocos">{$product.availability_message}</span></span>
+            {if $product.availability == 'last_remaining_items'}
+              <span class="producto_disponibilidad"><span class="producto_disponibilidad--pocos">{l s='Quedan %quantity% en stock' sprintf=['%quantity%' => $product.quantity] d='Shop.Theme.Garhis'}</span></span>
             {elseif $product.availability == 'unavailable' && !empty($product.availability_message)}
               <span class="producto_disponibilidad"><span class="producto_disponibilidad--agotado">{$product.availability_message}</span></span>
             {/if}

@@ -71,3 +71,12 @@
   #search_widget form input[type="text"] { padding-left: 3rem; border-radius: .2rem; }       /* [C] */
   #search_widget form button { width: 2rem; height: 2rem; top: 7px; left: 10px; }            /* [S] mismo botón que en escritorio */
 }
+
+/* ---- Ajustes Fase 9 (según capturas reales) ---- */
+/* Buscador: caja blanca con borde fino y esquinas de .2rem (el real no lo rellena de gris) [C captura] */
+#search_widget form input[type=text] { background-color: #fff; border: 1px solid #c8c8c8; border-radius: .2rem; }
+@media (min-width: 992px) {
+  /* El logo queda pegado bajo la barra azul (≈8 px) en la captura real */
+  #header #_desktop_logo .logo { margin-top: 0; }
+  #header .header-top > .container > .row { align-items: center; }
+}

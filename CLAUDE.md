@@ -30,11 +30,18 @@ Trabajar paso a paso, verificar cada fase, explicar qué se crea y por qué, doc
 - Classic empaquetado no trae `_dev/`/SCSS; para SCSS usar el repo `PrestaShop/classic-theme` (Node 20 disponible vía Docker).
 - El HTML del tema se comprime: los comentarios `<!-- -->` no aparecen en la salida.
 
-- Tres temas previstos: `classic` (intacto, verificado por hash contra la imagen), `garhis-base` (hijo de classic, creado y visible en el BO, **no activado**), `garhis-modern` (pendiente).
+- Tres temas previstos: `classic` (intacto, verificado por hash contra la imagen), `garhis-base` (hijo de classic, **v1 terminada**, tag `garhis-base-v1`), `garhis-modern` (pendiente: **no crear hasta que el usuario defina la línea de diseño**).
 - `garhis-base` es tema hijo (no copia): mínimo código propio, aprende la herencia y se parece a cómo Garhis probablemente derivó de Classic. Si la auditoría real muestra que `garhis-theme` es una copia, se reevaluará.
 - Nunca dejar archivos de prueba en `themes/classic/`.
 
-## Siguientes pasos (Fase 4, progresivo)
+## Garhis Base v1 — lo que hay que saber
+- Fases 0–9 documentadas en `docs/02-registro-implementacion.md`. Seeds reproducibles en `seed/` + `scripts/` (ver README).
+- `theme.yml` se cachea en `config/themes/garhis-base/*.json`: tras editarlo, `scripts/refresh-theme.ps1`.
+- Las capturas con Edge usan perfil nuevo cada vez (el perfil persistente cacheaba CSS).
+- Recursos originales de Garhis (`seed/assets/*-original.*`) **no se versionan** (.gitignore). No acceder a garhis.es (devuelve 429); referencia = ficheros guardados y capturas del usuario.
+- El tag Git no incluye datos de PrestaShop: hay volcado en `backups/` (local).
+
+## Siguientes pasos (histórico de la Fase 4)
 1. Tour del Back Office y gestión de productos/categorías. 2. Estructura de carpetas. 3. Colores y estilos (`custom.css`).
 4. Cabecera. 5. Footer. 6. Home. 7. Tarjetas de producto. 8. Ficha de producto. 9. Child theme. 10. Export/import de tema.
 11. Comprobar que carrito, checkout y módulos siguen funcionando.

@@ -222,3 +222,42 @@ Final de http://localhost:8080/es/ : banda azul, bloque oscuro con columnas, tre
 - Móvil: tarjeta a una columna con imagen de 220 px, sin "vista rápida", corazón y etiquetas visibles; pie en acordeón; hero e h1 a ancho completo.
 - Corrección durante la revisión: logo cuadrado deformado (Fase 4b) y CSS cacheado en el perfil de Edge de las capturas.
 - **Sin verificar [?]**: menú hamburguesa desplegado, panel hover del menú, vista rápida y modal del carrito, ficha de producto y checkout en móvil (no hay captura real con la que comparar). La ficha de producto y el checkout siguen siendo los de Classic (no se rediseñan en Garhis Base).
+
+## Fase 9 — Auditoría ANTES/DESPUÉS y cierre de Garhis Base v1
+
+### Referencias usadas
+Capturas reales aportadas por el usuario (escritorio: portada, categoría "Trading Card Games", "Productos", pie; móvil: portada). No se accedió a garhis.es.
+
+### Comparación y ajustes aplicados
+| Zona | Diferencia detectada | Acción |
+|---|---|---|
+| Fondo | La web real es **blanca** en todas las páginas (Classic: gris `#f6f6f6` con "tarjeta"). | `#wrapper` blanco sin sombra en todo el sitio. |
+| Buscador | Caja **blanca con borde fino** y placeholder "¿Qué buscas?"; el nuestro era gris relleno. | `header.css` + override de `ps_searchbar.tpl`. |
+| Cabecera | Logo pegado (~8 px) bajo la barra azul. | `margin-top:0` del logo ≥992 px. |
+| Tarjeta | El botón "Añadir a la cesta" va **pegado a la imagen**; "Quedan N en stock" en naranja y negrita. | La vista rápida pasa a superponerse a la imagen (no ocupa hueco); texto propio "Quedan N en stock". |
+| Columna izquierda | Título de categoría **en negrita** y hijas con **línea separadora** fina. | `category.css`. |
+| Categoría "Productos" | Muestra un recuadro con descripción (en TCG no). | `.block-category` oculto salvo que la descripción lleve un `div` con estilos (seed 05 lo pone en "Productos"). PrestaShop purifica `<section>`: se usa `<div>`. |
+| Portada | El párrafo del bloque es gris. | Color `#7a7a7a`. |
+| Pie | Columnas en el mismo orden que el real (Productos / Soporte arriba, Sobre Garhis debajo); "Su cuenta" con enlaces de cuenta aun sin sesión; placeholder "Tu correo electrónico" y botón "Suscribir". | El orden de `ps_linklist` lo marca `link_block_shop.position` (el seed ya lo escribe); overrides de `ps_customeraccountlinks` y `ps_emailsubscription`. |
+
+### Diferencias conocidas que se aceptan (no se replican)
+- **Banda de PayPal** bajo la cabecera: módulo de terceros (decisión del usuario).
+- **Facetas** ("Filtrado por": categorías, franquicia, precio): no configuradas en el laboratorio.
+- **Banderas de idioma** en las tarjetas y **"My blog comments"** del pie (módulos de terceros).
+- Iconos de reaseguro: los del real son PNG propios en negro (casi ilegibles sobre el fondo azul noche); aquí se usan los nativos en blanco, **más legibles** (mejora consciente).
+- Imágenes de producto, textos CMS, dirección y e-mail son **ficticios**. Logo y hero son los originales aportados (solo uso local, no versionados). Las redes sociales apuntan a los perfiles públicos (decisión del usuario).
+- Tipo de título de categoría (`<p class="h1">` real vs `<h1>` aquí) y tarjetas de estilo exacto de `Nuevo` con bandera de idioma no replicadas.
+
+### Verificación funcional (HTTP, curl/PowerShell)
+- Menú: 5 enlaces de nivel 0 con BEM (`menu-personalizado__*`), todos 200.
+- Búsqueda: página (`s=magic` → 7 tarjetas; `booster` → 5) y autocompletado JSON (`poke` → 8).
+- Ficha de producto: 200, con variantes y botón nativo; añadir desde ficha (qty 2) y desde tarjeta (simple y con combinación): `success=true`.
+- Carrito: lista las líneas; `/es/pedido`, `/es/mi-cuenta`, `/es/iniciar-sesion`, `/es/contactenos`, novedades, ofertas, CMS: 200.
+- Responsive: capturas a 1440 px y 500 px de portada, categoría y pie (acordeón del pie y tarjeta a una columna en móvil).
+- Sin revisar visualmente (limitación de Edge headless): estado hover del menú, menú hamburguesa desplegado, modal del carrito, ficha en móvil.
+
+### Cierre
+- **Classic intacto**: 264 ficheros, hash SHA-256 idéntico a la copia de la imagen `prestashop/prestashop:8.2.9-8.1-apache`; `git diff` de `themes/classic` desde el commit inicial = vacío.
+- **Recursos originales no versionados**: `git ls-files` no contiene ningún `*-original.*` (ignorados por `.gitignore`).
+- **Copia de seguridad**: `backups/garhis-base-v1-<fecha>.sql` (volcado completo de la BD local) y `backups/garhis-base-v1-assets/` (logo y hero originales). Ignorados por Git: el tag **no** incluye datos de PrestaShop. Restaurar: `.\scripts\db-restore.ps1`.
+- Tag Git: `garhis-base-v1`. **Garhis Modern no se ha creado**: se espera a que el usuario defina la línea de diseño.

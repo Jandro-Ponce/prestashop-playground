@@ -89,6 +89,11 @@ foreach ($blocks as $i => [$name, $content]) {
     foreach ($langs as $l) { $lb->name[$l] = $name; $lb->custom_content[$l] = json_encode([]); }
     $lb->save();
 }
+// El orden real lo marca link_block_shop.position (no link_block.position)
+foreach (Db::getInstance()->executeS('SELECT id_link_block FROM ' . _DB_PREFIX_ . 'link_block WHERE id_hook = ' . $idHookFooter . ' ORDER BY id_link_block') as $i => $r) {
+    Db::getInstance()->update('link_block_shop', ['position' => $i], 'id_link_block = ' . (int) $r['id_link_block']);
+    Db::getInstance()->update('link_block', ['position' => $i], 'id_link_block = ' . (int) $r['id_link_block']);
+}
 say('Bloques de enlaces del pie: ' . count($blocks));
 
 // 4) Datos de la tienda (ps_contactinfo) — FICTICIOS.

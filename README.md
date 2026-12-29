@@ -39,7 +39,7 @@ docker compose exec mysql mysql -uprestashop -plocal_db_2026 prestashop
 | Tema | Carpeta | Estado |
 |---|---|---|
 | `classic` | `themes/classic/` | Original de PrestaShop. **No se toca** (idéntico al de la imagen). |
-| `garhis-base` | `themes/garhis-base/` | Tema **hijo** de classic (`parent: classic`). Aproximará el diseño actual de Garhis. |
+| `garhis-base` | `themes/garhis-base/` | Tema **hijo** de classic (`parent: classic`). Recrea el diseño **actual** de garhis.es (ANTES). **v1 terminada** (tag `garhis-base-v1`). |
 | `garhis-modern` | — | Pendiente. |
 
 Activar un tema: Back Office → Diseño → Tema y logotipo → "Utilizar este tema" en la tarjeta del tema.
@@ -56,12 +56,12 @@ Ojo: activar un tema reaplica sus ajustes (hooks/módulos de `global_settings`) 
 
 | Quiero cambiar... | Edito... |
 |---|---|
-| Estilos | `themes/classic/assets/css/custom.css` (se carga solo, después de `theme.css`) |
-| HTML de una zona | `themes/classic/templates/**/*.tpl` (Smarty) |
-| Plantilla de un módulo | `themes/classic/modules/<modulo>/...` (override de las vistas del módulo) |
-| Configuración del tema | `themes/classic/config/theme.yml` |
+| Estilos | `themes/garhis-base/assets/css/*.css` (registrados en `config/theme.yml`) y `custom.css` (se carga solo) |
+| HTML de una zona | `themes/garhis-base/templates/**/*.tpl` (Smarty; copia el de Classic y edita) |
+| Plantilla de un módulo | `themes/garhis-base/modules/<modulo>/...` (override de las vistas del módulo) |
+| Configuración del tema | `themes/garhis-base/config/theme.yml` (**se cachea**: tras editarlo ejecuta `.\scripts\refresh-theme.ps1`) |
 
-Guardas → recargas el navegador. No hace falta reiniciar nada.
+Guardas → recargas el navegador. No hace falta reiniciar nada (salvo `theme.yml`, ver arriba).
 
 Ajustes de desarrollo aplicados (en BD, `ps_configuration`): `PS_SMARTY_FORCE_COMPILE=2` y `PS_SMARTY_CACHE=0`
 (recompilar plantillas siempre). Equivale a *Parámetros avanzados → Rendimiento* en el Back Office.
@@ -69,6 +69,21 @@ Si se recrea la BD (`down -v`) hay que repetirlo.
 
 > El paquete de Classic **no incluye `_dev/` (SCSS)**, solo el `theme.css` compilado. No edites `theme.css` ni `assets/cache/`:
 > usa `custom.css`. El SCSS original está en https://github.com/PrestaShop/classic-theme (se verá más adelante).
+
+## Reproducir el estado de Garhis Base v1
+
+```powershell
+docker compose up -d
+.\scripts\seed-catalog.ps1            # catálogo ficticio (44 productos, categorías, combinaciones, descuentos) — idempotente
+.\scripts\apply-store-config.ps1      # seed/02..06: cabecera, menú, portada, categorías, pie (-Brand demo = sin imágenes originales)
+.\scripts\refresh-theme.ps1           # limpia la caché de theme.yml
+```
+Después, Back Office → Diseño → Tema y logotipo → activar **garhis-base** (o ya queda activo si se restaura la copia de la BD).
+
+- **Copia de la BD**: `.\scripts\db-backup.ps1 -Name x` y `.\scripts\db-restore.ps1`. Los volcados van a `backups/` (ignorado por Git). El tag no contiene datos de PrestaShop: guarda el volcado `backups/garhis-base-v1-*.sql`.
+- **Recursos originales de Garhis** (`seed/assets/*-original.*`: logo y hero): solo uso local, **no se versionan**. Sin ellos los seeds usan los placeholders `garhis-demo-*`.
+- Capturas locales: `.\scripts\screenshot.ps1 -Path /es/ -Out x.png [-Mobile]`.
+- Detalle de cada fase, decisiones y limitaciones: `docs/02-registro-implementacion.md`.
 
 ## Notas
 
