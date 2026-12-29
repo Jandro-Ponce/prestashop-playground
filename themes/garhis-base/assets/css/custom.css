@@ -1,5 +1,22 @@
-/*
- * garhis-base — estilos propios.
- * Se carga DESPUÉS del theme.css de classic, así que aquí solo van las
- * reglas que quieras sobrescribir. Vacío a propósito por ahora.
- */
+/* Primera prueba de personalización */
+
+#header {
+    background-color: #1e293b;
+}
+
+#header a {
+    color: #ffffff;
+}
+
+.btn-primary {
+    background-color: #e53935;
+    border-color: #e53935;
+}
+
+.garhis-welcome {
+    background-color: #e53935;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px;
+    font-weight: 600;
+}
