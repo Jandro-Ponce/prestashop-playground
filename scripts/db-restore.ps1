@@ -1,4 +1,4 @@
-# Restaura una copia de backups/. Uso: .\scripts\db-restore.ps1 backups\archivo.sql
+﻿# Restaura una copia de backups/. Uso: .\scripts\db-restore.ps1 backups\archivo.sql
 param([Parameter(Mandatory)][string]$File)
 . "$PSScriptRoot\_common.ps1"
 $f = (Resolve-Path $File).Path

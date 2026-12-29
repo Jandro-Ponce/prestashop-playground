@@ -1,4 +1,4 @@
-# Genera imágenes placeholder (800x800 JPG) para cada producto de seed/products.csv.
+﻿# Genera imágenes placeholder (800x800 JPG) para cada producto de seed/products.csv.
 # Son 100% sintéticas: color por categoría + nombre + "DEMO". No se descarga nada.
 # Salida: seed/images/<REF>.jpg (ignorada por Git; se regenera con este script).
 . "$PSScriptRoot\_common.ps1"

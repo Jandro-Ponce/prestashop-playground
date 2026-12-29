@@ -1,4 +1,4 @@
-# Copia de seguridad de la BD local en backups/ (carpeta ignorada por Git).
+﻿# Copia de seguridad de la BD local en backups/ (carpeta ignorada por Git).
 # Uso: .\scripts\db-backup.ps1 [-Name antes-de-catalogo]
 param([string]$Name = 'manual')
 . "$PSScriptRoot\_common.ps1"

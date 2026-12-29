@@ -1,4 +1,4 @@
-# Genera themes/garhis-base/assets/css/primary-color.css
+﻿# Genera themes/garhis-base/assets/css/primary-color.css
 #
 # Classic 8.2.9 trae el cian primario (#24b9d7) escrito a mano en ~50 reglas de theme.css.
 # Garhis (Classic más antiguo) usaba #2fb5d2. En vez de reescribirlas a mano, se recorre

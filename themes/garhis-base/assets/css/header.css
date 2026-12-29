@@ -1,0 +1,73 @@
+/*
+ * garhis-base · Fase 2 — cabecera.
+ *
+ * Reproduce las personalizaciones de cabecera del CSS público de garhis.es.
+ * [C] = valor tomado de ese CSS (incluidos los breakpoints). [S] = suposición/ajuste propio.
+ * El resto de la cabecera es la de Classic (misma estructura HTML).
+ *
+ * Tramos de la web real (los mismos que usa este archivo):
+ *   >= 575px            escritorio y tablet
+ *   575 - 766px         tablet vertical: barra blanca + icono de menú (layout "mobile" de Classic)
+ *   767 - 991px         tablet horizontal: cabecera más alta, logo mayor, buscador a ancho completo
+ *   <= 574px            móvil
+ */
+
+/* ---------- Escritorio / tablet (>= 575px) ---------- */
+@media (min-width: 575px) {
+  #header { min-height: 130px; }                                                   /* [C] */
+  #header #_desktop_logo .logo { max-height: 62px; }                               /* [C] */
+  #header #_desktop_top_menu { padding-top: 1rem !important; padding-left: 0 !important; }   /* [C] */
+  #header .header-top { background-color: var(--garhis-white); padding-bottom: .1rem; }      /* [C] */
+
+  /* Barra superior azul de marca con texto blanco */
+  #header .header-nav { margin-bottom: .5rem; background-color: var(--garhis-blue); }        /* [C] */
+  #header .header-nav .row { background-color: var(--garhis-blue); }                         /* [C] */
+  #header .header-nav .row a { color: var(--garhis-white); }                                 /* [C] */
+  #header .header-nav .row a:hover { color: var(--garhis-primary); }                         /* [C] */
+  #contact-link { color: var(--garhis-white) !important; }                                   /* [C] */
+
+  /* Carrito: contador dentro de un círculo blanco */
+  #header .header-nav .blockcart { padding-top: .6rem; }                                     /* [C] (era !important) */
+  #header .blockcart .cart-products-count {                                                  /* [C] */
+    display: inline-block;
+    width: 1.7rem;
+    height: 1.7rem;
+    padding: .2rem;
+    border-radius: 50%;
+    background-color: var(--garhis-white);
+    color: var(--garhis-night);
+    text-align: center;
+  }
+
+  /* Buscador: separado del menú, con la lupa a la izquierda del campo */
+  #search_widget { margin-top: .5rem; }                                                      /* [C] */
+  #search_widget form .ui-autocomplete-input,
+  #search_widget form input[type="text"] { padding-left: 3rem; border-radius: .2rem; }       /* [C] */
+  #search_widget form button { width: 2rem; height: 2rem; top: 7px; left: 10px; }            /* [C] */
+}
+
+/* ---------- Tablet vertical (575 - 766px): barra blanca con icono de menú ---------- */
+@media (min-width: 575px) and (max-width: 766px) {
+  #header { min-height: 130px; }                                                             /* [C] */
+  #header .header-nav { margin-bottom: .5rem; background-color: var(--garhis-white); }       /* [C] */
+  #header .header-nav .row { background-color: var(--garhis-white); }                        /* [C] */
+  #header #menu-icon i.material-icons { font-size: 2.2rem; color: var(--garhis-blue); }      /* [C] */
+  #header #_mobile_logo .logo { max-height: 30px; }                                          /* [C] */
+}
+
+/* ---------- Tablet horizontal (767 - 991px) ---------- */
+@media (min-width: 767px) and (max-width: 991px) {
+  #header { min-height: 150px; }                                                             /* [C] */
+  #header #_desktop_logo .logo { margin-top: 1rem; max-height: 80px; }                       /* [C] */
+  #search_widget { margin-top: -1rem; width: 100%; margin-bottom: .5rem; }                   /* [C] */
+}
+
+/* ---------- Móvil (<= 574px) ---------- */
+@media (max-width: 574px) {
+  #header { min-height: 30px; border-bottom: solid rgba(0, 24, 42, .2) 1px; }               /* [C] */
+  #header #menu-icon i.material-icons { font-size: 2.2rem; color: var(--garhis-blue); }      /* [C] */
+  #header #_mobile_logo .logo { max-height: 30px; }                                          /* [C] */
+  #search_widget form .ui-autocomplete-input,
+  #search_widget form input[type="text"] { padding-left: 3rem; border-radius: .2rem; }       /* [C] */
+  #search_widget form button { width: 2rem; height: 2rem; top: 7px; left: 10px; }            /* [S] mismo botón que en escritorio */
+}

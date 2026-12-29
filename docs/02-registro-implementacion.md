@@ -63,3 +63,28 @@ Abrir http://localhost:8080/es/21-trading-card-games : la tipografía es Noto Sa
 ### Limitaciones
 - Los detalles de Classic 1.7/8.0 distintos de fuente y color (espaciados, bordes, tamaños de título) aún no se igualan; se tratan en cada fase por componente.
 - Sin capturas de la web real para comparar tonos: los colores salen del CSS, no de una medición visual.
+
+## Fase 2 — Cabecera
+
+### Decisiones y hallazgos
+- **Las personalizaciones de cabecera de Garhis son pocas y concretas** [C]: se extrajeron del CSS público con un parser de llaves que conserva el `@media` de cada regla (importa: p. ej. la barra azul solo existe a partir de 767 px; entre 575 y 766 px la barra es blanca con icono de menú). `header.css` reproduce esos valores y esos tramos; el resto es la cabecera de Classic (misma estructura HTML).
+- **Lo que se resolvió por configuración (Back Office), no por código**: teléfono de la tienda → `ps_contactinfo` ya imprime "Llámenos: teléfono" (confirmado leyendo `nav.tpl`); retirar los selectores de idioma y moneda de `displayNav2` (garhis.es no los muestra); logotipo. Se aplican con `seed/02-store-config.php` para que sea reproducible, y cada bloque indica en qué pantalla del BO se haría a mano.
+- **Lo que sí exigió código (override de plantilla de módulo)**: "Registrarse" enlazando a `mi-cuenta` (Classic: "Iniciar sesión" → `authentication?back=`) y el contador del carrito sin paréntesis. El texto no se puede cambiar con CSS. Overrides mínimos: copia exacta de la plantilla de Classic + 2 líneas comentadas con `GARHIS-BASE`.
+- **Datos ficticios**: teléfono `+34 900 000 000`, nombre de tienda "Garhis (demo local)", y un **logotipo placeholder propio** (texto "GARHIS" + "tienda de demostración local", generado con `scripts/New-DemoLogo.ps1`). No se usa el logo real.
+- [S] El hover de los enlaces de la barra (`#2fb5d2`) y la posición del buscador "en segunda línea" dependen de que haya menú (fase 3); se revisará entonces. El buscador va a ancho completo en tablet horizontal como en la web real, pero sin menú no se puede juzgar aún su aspecto.
+- **Solape de 1 px** entre los tramos 575–766 y 766–991 de la web real (ambos incluyen 766): aquí el segundo empieza en 767.
+
+### Ficheros
+`themes/garhis-base/assets/css/header.css` · `config/theme.yml` (registra header.css) · `modules/ps_customersignin/ps_customersignin.tpl` · `modules/ps_shoppingcart/ps_shoppingcart.tpl` · `seed/02-store-config.php` · `seed/assets/garhis-demo-logo.png` · `scripts/apply-store-config.ps1`, `New-DemoLogo.ps1`, `refresh-theme.ps1` · `scripts/_common.ps1` (`Copy-SeedToContainer`) · `scripts/screenshot.ps1` (móvil a 500 px: ancho mínimo de Edge headless).
+
+### Configuración en PrestaShop
+`PS_SHOP_PHONE`, `PS_SHOP_NAME`, logos (`PS_LOGO`, `_MAIL`, `_INVOICE`), `ps_languageselector` y `ps_currencyselector` desligados del hook `displayNav2` (reversible en Diseño → Posiciones). Copia previa: `backups/pre-config-*.sql` (local, no versionada).
+
+### Verificación
+"Llámenos" con enlace `tel:`; "Registrarse" → `/es/mi-cuenta`; sin selector de idioma/moneda; añadir al carrito por AJAX actualiza el contador (0 → 1) y la plantilla de refresco del módulo devuelve el contador sin paréntesis; login, mi cuenta, carrito y contacto → 200. Capturas locales a 1440, 900 y 500 px revisadas.
+
+### Cómo comprobarlo visualmente
+http://localhost:8080/es/ en escritorio: barra azul con "Llámenos: +34 900 000 000", "Registrarse" y "Carrito" con el número en un círculo blanco; logo y buscador debajo con la lupa a la izquierda. Estrecha la ventana por debajo de 767 px: la barra pasa a blanca con icono de menú azul; por debajo de 575 px la cabecera es la compacta de móvil.
+
+### Limitaciones
+Sin capturas reales no he podido comparar proporciones de logo ni tipografía de la barra; solo se aplicaron valores del CSS. El menú (fase 3) aún no existe, así que el espacio central de la cabecera está vacío.

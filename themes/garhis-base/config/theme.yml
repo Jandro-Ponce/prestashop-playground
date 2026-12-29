@@ -31,3 +31,7 @@ assets:
         path: assets/css/primary-color.css
         media: all
         priority: 920
+      - id: garhis-header
+        path: assets/css/header.css
+        media: all
+        priority: 930
